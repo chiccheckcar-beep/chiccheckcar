@@ -515,3 +515,13 @@ iframe.screen{display:block;width:100%;border:0;background:#fff}
   .ftr-contact h2{text-align:center}
   .ftr-bot{justify-content:center;text-align:center}
 }
+/* phones (owner: "בגרסת טלפון אני לא רוצה סרגל"): no category bar; logo + "בואו נדבר" + menu button, full-screen menu */
+@media (max-width:600px){
+  :root{--hdr:60px}
+  .subnav{display:none !important}
+  .menu-btn{display:block !important;margin-inline-start:0}
+  .hdr .hdr-cta{margin-inline-start:auto}
+  .hdr .wrap{gap:10px}
+  .mnav{padding-top:12px}
+  .mnav a[aria-current="page"]{font-weight:800}
+}
