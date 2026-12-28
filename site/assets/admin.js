@@ -512,4 +512,6 @@
     if (location.hash === '#admin') openAdmin();
     else if (location.hash.startsWith('#admin/lead/')){ openAdmin(); leadFromUrl(); }
   })();
+  // "כניסת מנהל" in the footer: opens the leads center also when clicked on this page (same-page #admin link)
+  addEventListener('hashchange', () => { if (location.hash === '#admin' && panel.hidden) openAdmin(); });
 })();

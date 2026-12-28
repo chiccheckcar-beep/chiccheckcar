@@ -42,7 +42,7 @@ tools/specs, tools/gen_*.py, docs/   leftovers of the old dealer site; not used;
 Rules for pages: header by screen width — computers (>1080px): logo + nav + "בואו נדבר" in one row; tablets (601-1080px):
 .subnav category bar on top (scrollable, current page highlighted; owner "תעשה סרגל", "למעלה יותר") + logo row; phones
 (<=600px, owner: "בגרסת טלפון אני לא רוצה סרגל"): no bar, logo + "בואו נדבר" + menu button opening the full-screen #mnav. The nav (ראשי, השירותים שלנו, הדגמה, תהליך העבודה, חבילות, אודות, שאלות ותשובות + "בואו נדבר" -> WhatsApp wa.me/972545762802 with a prefilled message, owner 2026-12-28; the form stays on /contact
-("יצירת קשר" in the footer, quote and package buttons))
+("יצירת קשר" in the footer, quote and package buttons)). Footer "מידע" also has "כניסת מנהל" -> index.html#admin (owner).
 and the footer are identical on every page and come only from build.py; the active page gets aria-current. Links are relative
 (work on the domain, locally and from files), except 404.html which uses root links. No link may be "#" (build.py asserts it).
 Every page has its own title + description + canonical. Page transitions: CSS @view-transition.

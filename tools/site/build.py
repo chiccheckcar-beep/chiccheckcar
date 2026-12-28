@@ -134,7 +134,7 @@ def layout(out, key, body, title, desc, x):
         {''.join(f'<a href="{link(R, r)}">{l}</a>' for k, l, r in NAV)}
       </nav>
       <nav class="ftr-col" aria-label="מידע"><h2>מידע</h2>
-        <a href="{link(R, 'contact/')}">יצירת קשר</a><a href="{link(R, 'privacy.html')}">מדיניות פרטיות</a><a href="{link(R, 'terms.html')}">תנאי שימוש</a><a href="{link(R, 'accessibility.html')}">הצהרת נגישות</a>
+        <a href="{link(R, 'contact/')}">יצירת קשר</a><a href="{link(R, 'privacy.html')}">מדיניות פרטיות</a><a href="{link(R, 'terms.html')}">תנאי שימוש</a><a href="{link(R, 'accessibility.html')}">הצהרת נגישות</a><a href="{link(R, 'index.html')}#admin" rel="nofollow">כניסת מנהל</a>
       </nav>
       <div class="ftr-col ftr-contact"><h2>דברו איתנו</h2>
         <a class="ftr-btn" href="https://wa.me/972545762802" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp</span></a>
