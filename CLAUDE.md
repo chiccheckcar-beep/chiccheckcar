@@ -51,6 +51,9 @@ Preview locally: `cd site && python3 -m http.server 8080` then open http://local
 
 ## Design (owner, 2026-12-28)
 
+Site background (owner, 2026-12-28): media/bg.jpg (bg-960.jpg on small screens), the owner's grey geometric image, fixed behind
+every page with a white wash (--wash .62, .7 on phones); .sec.gray and the footer are translucent over it.
+
 Apple-level, black / white / grey only, large precise typography (Heebo), lots of white space, gentle animations
 (.rv reveal, respects prefers-reduced-motion), full mobile support, Hebrew RTL, no emoji, not a generic template.
 Colours: #000, #fff, ink #1d1d1f, muted #6e6e73, line #d2d2d7, soft #f5f5f7. WhatsApp buttons are black too.
