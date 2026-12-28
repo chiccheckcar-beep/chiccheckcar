@@ -128,12 +128,20 @@ def layout(out, key, body, title, desc, x):
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-top">
-      <div class="ftr-brand"><img src="{A}logo-wide.png" alt="" width="57" height="30"><b>CCC – CHICK CHACK CAR</b><span>Digital Solutions for Automotive Businesses</span></div>
-      <nav aria-label="קישורים">
-        {''.join(f'<a href="{link(R, r)}">{l}</a>' for k, l, r in NAV)}<a href="{link(R, 'contact/')}">יצירת קשר</a><a href="{link(R, 'privacy.html')}">מדיניות פרטיות</a><a href="{link(R, 'terms.html')}">תנאי שימוש</a><a href="{link(R, 'accessibility.html')}">הצהרת נגישות</a>
+      <div class="ftr-brand"><img src="{A}logo-wide.png" alt="CCC – Chick Chack Car" width="76" height="40"><b>CCC – CHICK CHACK CAR</b><span class="ltr">Digital Solutions for Automotive Businesses</span></div>
+      <nav class="ftr-col" aria-label="עמודי האתר"><h2>האתר</h2>
+        {''.join(f'<a href="{link(R, r)}">{l}</a>' for k, l, r in NAV)}
       </nav>
+      <nav class="ftr-col" aria-label="מידע"><h2>מידע</h2>
+        <a href="{link(R, 'contact/')}">יצירת קשר</a><a href="{link(R, 'privacy.html')}">מדיניות פרטיות</a><a href="{link(R, 'terms.html')}">תנאי שימוש</a><a href="{link(R, 'accessibility.html')}">הצהרת נגישות</a>
+      </nav>
+      <div class="ftr-col ftr-contact"><h2>דברו איתנו</h2>
+        <a class="ftr-btn" href="https://wa.me/972545762802" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp</span></a>
+        <a class="ftr-btn" href="tel:+972545762802"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span class="ltr">054-576-2802</span></a>
+        <a class="ftr-btn" href="mailto:chiccheckcar@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="ltr">chiccheckcar@gmail.com</span></a>
+      </div>
     </div>
-    <div class="ftr-bot"><span>© <span id="yr">2026</span> CCC – Chick Chack Car</span><span><a href="https://wa.me/972545762802" class="ltr">054-576-2802</a> · <a href="mailto:chiccheckcar@gmail.com" class="ltr">chiccheckcar@gmail.com</a></span></div>
+    <div class="ftr-bot"><span>© <span id="yr">2026</span> CCC – Chick Chack Car</span></div>
   </div>
 </footer>
 

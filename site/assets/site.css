@@ -489,3 +489,29 @@ iframe.screen{display:block;width:100%;border:0;background:#fff}
   .hdr.solid .subnav,.inner .subnav{border-bottom-color:rgba(0,0,0,.08)}
   .hdr .wrap{width:min(1180px,100% - 32px)}
 }
+
+/* footer (owner, 2026-12-28: "תסדר את הרגל גם לגרסת טלפון") */
+.ftr-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px;align-items:start}
+.ftr-brand img{height:40px;width:auto;margin-bottom:18px}
+.ftr-brand span{direction:ltr;text-align:right}
+.ftr-col{display:flex;flex-direction:column;gap:10px}
+.ftr-col h2{font-size:13px;font-weight:700;color:var(--ink);margin:0 0 4px;letter-spacing:0}
+.ftr-col a{text-decoration:none;color:var(--ink2)}
+.ftr-col a:hover{color:var(--ink);text-decoration:underline}
+.ftr nav{display:flex;grid-template-columns:none;gap:10px}
+.ftr-btn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink) !important;font-weight:600;text-decoration:none !important;transition:border-color .2s}
+.ftr-btn:hover{border-color:var(--ink)}
+.ftr-btn svg{width:18px;height:18px;flex:none}
+.ftr-bot{justify-content:flex-start}
+@media (max-width:900px){
+  .ftr{padding:48px 0 calc(96px + env(safe-area-inset-bottom,0px))}
+  .ftr-top{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .ftr-brand,.ftr-contact{grid-column:1/-1}
+  .ftr-brand{text-align:center}
+  .ftr-brand img{margin:0 auto 16px}
+  .ftr-brand span{text-align:center}
+  .ftr-col a{font-size:16px;padding:2px 0}
+  .ftr-contact .ftr-btn{justify-content:center;min-height:50px;font-size:16px}
+  .ftr-contact h2{text-align:center}
+  .ftr-bot{justify-content:center;text-align:center}
+}
