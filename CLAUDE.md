@@ -28,7 +28,7 @@ site/
   pricing/index.html  /pricing     3 packages, comparison table, not included, extra costs  GENERATED
   about/index.html    /about                                                                GENERATED
   faq/index.html      /faq         10 questions, accordion (one open; /faq/#<id> opens one) GENERATED
-  contact/index.html  /contact     the real contact form ("בואו נדבר" button); ?service=<option> preselects   GENERATED
+  contact/index.html  /contact     the real contact form (footer "יצירת קשר", quote/package buttons); ?service= preselects   GENERATED
   privacy.html, terms.html, accessibility.html, 404.html, sitemap.xml                       GENERATED
   assets/site.css     the one stylesheet for all pages
   assets/app.js       header, mobile menu, hero video, reveal, FAQ, contact form (saves to Firestore)
@@ -41,7 +41,8 @@ tools/specs, tools/gen_*.py, docs/   leftovers of the old dealer site; not used;
 
 Rules for pages: header by screen width — computers (>1080px): logo + nav + "בואו נדבר" in one row; tablets (601-1080px):
 .subnav category bar on top (scrollable, current page highlighted; owner "תעשה סרגל", "למעלה יותר") + logo row; phones
-(<=600px, owner: "בגרסת טלפון אני לא רוצה סרגל"): no bar, logo + "בואו נדבר" + menu button opening the full-screen #mnav. The nav (ראשי, השירותים שלנו, הדגמה, תהליך העבודה, חבילות, אודות, שאלות ותשובות + "בואו נדבר" -> /contact)
+(<=600px, owner: "בגרסת טלפון אני לא רוצה סרגל"): no bar, logo + "בואו נדבר" + menu button opening the full-screen #mnav. The nav (ראשי, השירותים שלנו, הדגמה, תהליך העבודה, חבילות, אודות, שאלות ותשובות + "בואו נדבר" -> WhatsApp wa.me/972545762802 with a prefilled message, owner 2026-12-28; the form stays on /contact
+("יצירת קשר" in the footer, quote and package buttons))
 and the footer are identical on every page and come only from build.py; the active page gets aria-current. Links are relative
 (work on the domain, locally and from files), except 404.html which uses root links. No link may be "#" (build.py asserts it).
 Every page has its own title + description + canonical. Page transitions: CSS @view-transition.

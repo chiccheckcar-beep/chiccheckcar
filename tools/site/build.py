@@ -115,12 +115,12 @@ def layout(out, key, body, title, desc, x):
   <div class="wrap">
     <a class="brand" href="{link(R, '')}" aria-label="CCC – Chick Chack Car, לעמוד הראשי"><img src="{A}media/mark.png" alt="CCC – Chick Chack Car" width="64" height="26"></a>
     <nav class="nav" aria-label="ניווט ראשי">{nav}</nav>
-    <a class="hdr-cta" href="{link(R, 'contact/')}"{' aria-current="page"' if key == 'contact' else ''}>בואו נדבר</a>
+    <a class="hdr-cta" href="https://wa.me/972545762802?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20CCC%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%90%D7%AA%D7%A8%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener">בואו נדבר</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
   <nav class="subnav" aria-label="ניווט ראשי"><div class="subnav-in">{nav}</div></nav>
 </header>
-<nav class="mnav" id="mnav" aria-label="תפריט">{nav}<a class="btn btn-k" href="{link(R, 'contact/')}">בואו נדבר</a></nav>
+<nav class="mnav" id="mnav" aria-label="תפריט">{nav}<a class="btn btn-k" href="https://wa.me/972545762802?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20CCC%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%90%D7%AA%D7%A8%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener">בואו נדבר</a></nav>
 
 <main id="main">
 {body.replace('{{R}}', A if R != '/' else '/')}
