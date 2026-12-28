@@ -117,10 +117,9 @@ def layout(out, key, body, title, desc, x):
     <a class="brand" href="{link(R, '')}" aria-label="CCC – Chick Chack Car, לעמוד הראשי"><img src="{A}media/mark.png" alt="CCC – Chick Chack Car" width="64" height="26"></a>
     <nav class="nav" aria-label="ניווט ראשי">{nav}</nav>
     <a class="hdr-cta" href="{link(R, 'contact/')}"{' aria-current="page"' if key == 'contact' else ''}>בואו נדבר</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
+  <nav class="subnav" aria-label="ניווט ראשי"><div class="subnav-in">{nav}</div></nav>
 </header>
-<nav class="mnav" id="mnav" aria-label="תפריט נייד">{nav}<a class="btn btn-k" href="{link(R, 'contact/')}">בואו נדבר</a></nav>
 
 <main id="main">
 {body.replace('{{R}}', A if R != '/' else '/')}

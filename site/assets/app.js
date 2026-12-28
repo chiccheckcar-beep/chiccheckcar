@@ -109,3 +109,6 @@ document.querySelectorAll('[data-dev]').forEach(b => b.addEventListener('click',
   box.querySelectorAll('[data-dev]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   const d = box.querySelector('.device'); if (d) d.classList.toggle('mobile', b.dataset.dev === 'mobile');
 }));
+
+/* scrollable nav bar: bring the current page into view */
+(function(){ const a = document.querySelector('.subnav [aria-current="page"]'); if (a) a.scrollIntoView({block: 'nearest', inline: 'center'}); })();

@@ -39,7 +39,8 @@ site/
 tools/specs, tools/gen_*.py, docs/   leftovers of the old dealer site; not used; do not run gen_*.py.
 ```
 
-Rules for pages: the nav (ראשי, השירותים שלנו, הדגמה, תהליך העבודה, חבילות, אודות, שאלות ותשובות + "בואו נדבר" -> /contact)
+Rules for pages: on screens up to 1080px the header has two rows (logo + "בואו נדבר", then .subnav: every category in one
+scrollable bar, current page highlighted); there is no hamburger menu (owner: "תעשה סרגל"). The nav (ראשי, השירותים שלנו, הדגמה, תהליך העבודה, חבילות, אודות, שאלות ותשובות + "בואו נדבר" -> /contact)
 and the footer are identical on every page and come only from build.py; the active page gets aria-current. Links are relative
 (work on the domain, locally and from files), except 404.html which uses root links. No link may be "#" (build.py asserts it).
 Every page has its own title + description + canonical. Page transitions: CSS @view-transition.

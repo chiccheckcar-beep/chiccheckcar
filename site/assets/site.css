@@ -465,3 +465,20 @@ html{scroll-padding-top:calc(var(--hdr) + 16px)}
 .legal-body ul{padding-inline-start:22px}
 iframe.screen{display:block;width:100%;border:0;background:#fff}
 .demo-page .info-g{row-gap:20px}
+
+/* navigation bar on phones / narrow windows (owner, 2026-12-28: "תעשה סרגל"):
+   row 1 = logo + "בואו נדבר", row 2 = every category in one scrollable bar */
+.subnav{display:none}
+@media (max-width:1080px){
+  :root{--hdr:108px}
+  .hdr .wrap{height:60px}
+  .hdr .hdr-cta{display:inline-flex;margin-inline-start:auto;padding:7px 14px}
+  .menu-btn{display:none !important}
+  .subnav{display:block;height:48px;border-top:1px solid rgba(255,255,255,.14)}
+  .hdr.solid .subnav,.inner .subnav{border-top-color:rgba(0,0,0,.08)}
+  .subnav-in{height:100%;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .subnav-in::-webkit-scrollbar{display:none}
+  .subnav a{flex:none;text-decoration:none;font-size:14.5px;padding:7px 14px;border-radius:999px;opacity:.85;white-space:nowrap;scroll-snap-align:start;transition:background .2s,opacity .2s}
+  .subnav a[aria-current="page"]{opacity:1;font-weight:700;background:rgba(255,255,255,.16)}
+  .hdr.solid .subnav a[aria-current="page"],.inner .subnav a[aria-current="page"]{background:#000;color:#fff}
+}
