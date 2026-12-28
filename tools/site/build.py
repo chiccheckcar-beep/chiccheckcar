@@ -28,7 +28,7 @@ NAV = [  # (key, label, route)
 
 # out file, nav key, content file, <title>, meta description, extras
 PAGES = [
-    ('index.html', 'home', 'home', f'{BRAND} | אתרים ומערכות דיגיטליות לסוכנויות רכב',
+    ('index.html', 'home', 'home', 'CCC | בניית אתרים ופתרונות דיגיטליים לעולם הרכב',
      'CCC בונה לסוכנויות רכב ולעסקים בעולם הרכב אתרים חכמים: קטלוג רכבים, עמודי רכב, ניהול מלאי וקבלת פניות, עם תחזוקה ושירות שוטף.',
      {'hero': True}),
     ('services/index.html', 'services', 'services', f'השירותים שלנו | {BRAND}',
