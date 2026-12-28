@@ -2,7 +2,7 @@
 
 Hebrew (RTL) website of CCC – Chick Chack Car (צ'יק צ'אק רכב). Business direction (owner, 2026-12-28): CCC builds websites and
 digital systems for car dealerships, car lots and trade-in companies in Israel. The site sells those services to dealership owners.
-Live at www.chiccheckcar.co.il (GitHub Pages: every push to `main` deploys `site/`).
+Live at www.chiccheckcar.co.il (GitHub Pages: every push to `main` deploys `site/`). The new CCC site went live 2026-12-28 (owner: "כל האתר החדש").
 
 The previous site (the owner's own car dealership: catalog of 113 models, car pages, personal area, finance wizard, Lynk & Co ad,
 system audit) is kept whole in the branch `backup/dealer-site` (commit 98fafe5), including its CLAUDE.md with all of its rules.
