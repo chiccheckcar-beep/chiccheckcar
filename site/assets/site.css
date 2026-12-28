@@ -535,3 +535,12 @@ iframe.screen{display:block;width:100%;border:0;background:#fff}
 .hero::after{background:linear-gradient(270deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 75%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 70%,rgba(0,0,0,.35) 100%)}
 /* logo above the home headline (owner: "תשים את הלוגו שם") */
 .hero-mark{display:block;width:auto;height:clamp(84px,10vw,132px);margin:0 0 clamp(18px,3vw,28px);filter:invert(1);object-fit:contain;object-position:right}
+/* phones: the home hero text is centred (owner: "בגרסת טלפון הכתוביות יהיו באמצע") */
+@media (max-width:600px){
+  .hero .wrap{text-align:center}
+  .hero-mark{margin-inline:auto;object-position:center}
+  .hero h1{margin-inline:auto}
+  .hero p{margin-inline:auto}
+  .hero .hero-btns{justify-content:center}
+}
+@media (max-width:600px){.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.45) 40%,rgba(0,0,0,.45) 75%,rgba(0,0,0,.3) 100%)}}
