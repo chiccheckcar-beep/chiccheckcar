@@ -533,3 +533,5 @@ iframe.screen{display:block;width:100%;border:0;background:#fff}
 .hero-media{background:url("../media/bg.jpg") center/cover no-repeat;transform:scaleX(-1)}
 @media (max-width:960px){.hero-media{background-image:url("../media/bg-960.jpg");background-position:70% center}}
 .hero::after{background:linear-gradient(270deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 75%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 70%,rgba(0,0,0,.35) 100%)}
+/* logo above the home headline (owner: "תשים את הלוגו שם") */
+.hero-mark{display:block;width:auto;height:clamp(84px,10vw,132px);margin:0 0 clamp(18px,3vw,28px);filter:invert(1);object-fit:contain;object-position:right}
