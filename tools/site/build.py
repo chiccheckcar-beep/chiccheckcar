@@ -114,7 +114,7 @@ def layout(out, key, body, title, desc, x):
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand" href="{link(R, '')}" aria-label="CCC – Chick Chack Car, לעמוד הראשי"><img src="{A}media/mark.png" alt="" width="54" height="22"><span>CCC</span></a>
+    <a class="brand" href="{link(R, '')}" aria-label="CCC – Chick Chack Car, לעמוד הראשי"><img src="{A}media/mark.png" alt="CCC – Chick Chack Car" width="64" height="26"></a>
     <nav class="nav" aria-label="ניווט ראשי">{nav}</nav>
     <a class="hdr-cta" href="{link(R, 'contact/')}"{' aria-current="page"' if key == 'contact' else ''}>בואו נדבר</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
