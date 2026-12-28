@@ -34,7 +34,7 @@ site/
   assets/app.js       header, mobile menu, hero video, reveal, FAQ, contact form (saves to Firestore)
   assets/admin.css, assets/admin.js   leads center, moved unchanged from the dealer site (+ agency label / block)
   fb.js               Firebase connection (see Data layer). terms.js: CCC_STAGES used by the leads center drawer.
-  media/              hero video + posters, about.jpg, mark.png, demo/ (8 white car photos, used by the services mockups)
+  media/              bg.jpg + bg-960.jpg (home hero background), about.jpg, mark.png, demo/ (8 white car photos, used by the services mockups)
   logo.png, logo-wide.png, favicons, robots.txt
 tools/specs, tools/gen_*.py, docs/   leftovers of the old dealer site; not used; do not run gen_*.py.
 ```
@@ -51,8 +51,9 @@ Preview locally: `cd site && python3 -m http.server 8080` then open http://local
 
 ## Design (owner, 2026-12-28)
 
-Site background (owner, 2026-12-28): media/bg.jpg (bg-960.jpg on small screens), the owner's grey geometric image, fixed behind
-every page with a white wash (--wash .62, .7 on phones); .sec.gray and the footer are translucent over it.
+Home hero background (owner, 2026-12-28: "במקום הסרטון לא במקום האתר"): media/bg.jpg (bg-960.jpg on small screens), the owner's
+grey geometric image, mirrored (scaleX(-1)) so its dark side is behind the white right-aligned text. It replaced the Land Cruiser
+video (hero.mp4 / posters removed; they are in git history). The rest of the site is plain white.
 
 Apple-level, black / white / grey only, large precise typography (Heebo), lots of white space, gentle animations
 (.rv reveal, respects prefers-reduced-motion), full mobile support, Hebrew RTL, no emoji, not a generic template.

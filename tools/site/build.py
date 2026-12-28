@@ -72,10 +72,9 @@ def layout(out, key, body, title, desc, x):
     if key == 'home':
         ld = ('<script type="application/ld+json">\n{"@context":"https://schema.org","@type":"ProfessionalService","name":"CCC – Chick Chack Car",'
               '"alternateName":"צ\'יק צ\'אק רכב","description":"בניית אתרים ומערכות דיגיטליות לסוכנויות רכב ולעסקים בעולם הרכב בישראל.",'
-              f'"url":"{DOMAIN}","logo":"{DOMAIN}logo.png","image":"{DOMAIN}media/hero-poster.jpg","email":"chiccheckcar@gmail.com",'
+              f'"url":"{DOMAIN}","logo":"{DOMAIN}logo.png","image":"{DOMAIN}media/bg.jpg","email":"chiccheckcar@gmail.com",'
               '"telephone":"+972-54-576-2802","areaServed":{"@type":"Country","name":"Israel"},"inLanguage":"he"}\n</script>\n')
-    hero_pre = ('<link rel="preload" as="image" href="media/hero-poster.jpg" media="(min-aspect-ratio: 1/1)">'
-                '<link rel="preload" as="image" href="media/hero-poster-portrait.jpg" media="(max-aspect-ratio: 1/1)">\n') if x.get('hero') else ''
+    hero_pre = '<link rel="preload" as="image" href="media/bg.jpg">\n' if x.get('hero') else ''
     admin_css = f'<link rel="stylesheet" href="{A}assets/admin.css">\n' if x.get('admin') else ''
     scripts = ''
     if x.get('fb'):
@@ -103,7 +102,7 @@ def layout(out, key, body, title, desc, x):
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="{DOMAIN}media/hero-poster.jpg">
+<meta property="og:image" content="{DOMAIN}media/bg.jpg">
 <meta property="og:url" content="{canon}">
 <meta name="twitter:card" content="summary_large_image">
 {'<meta name="google-site-verification" content="sSoFORqeqcn5dSp7ZBZkueVA2f8GaVe-PEmyP4Vk3ZM">' + chr(10) if key == 'home' else ''}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
