@@ -39,7 +39,8 @@ site/
 tools/specs, tools/gen_*.py, docs/   leftovers of the old dealer site; not used; do not run gen_*.py.
 ```
 
-Rules for pages: on screens up to 1080px the header has two rows (logo + "בואו נדבר", then .subnav: every category in one
+Rules for pages: on screens up to 1080px the header has two rows (.subnav on top: every category in one scrollable bar, current page highlighted; owner
+"למעלה יותר"; then logo + "בואו נדבר") — older wording: (logo + "בואו נדבר", then .subnav: every category in one
 scrollable bar, current page highlighted); there is no hamburger menu (owner: "תעשה סרגל"). The nav (ראשי, השירותים שלנו, הדגמה, תהליך העבודה, חבילות, אודות, שאלות ותשובות + "בואו נדבר" -> /contact)
 and the footer are identical on every page and come only from build.py; the active page gets aria-current. Links are relative
 (work on the domain, locally and from files), except 404.html which uses root links. No link may be "#" (build.py asserts it).
