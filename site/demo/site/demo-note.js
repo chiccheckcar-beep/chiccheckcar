@@ -5,12 +5,13 @@
   function bar(){
     if (document.getElementById('cccDemoBar')) return;
     const s = document.createElement('style');
-    s.textContent = '#cccDemoBar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483646;display:flex;gap:10px;align-items:center;max-width:calc(100% - 24px);background:#000;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font:600 12.5px/1.3 Heebo,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);direction:rtl}'
-      + '#cccDemoBar span{padding-inline-start:6px}#cccDemoBar a{flex:none;background:#fff;color:#000;text-decoration:none;border-radius:999px;padding:6px 12px}'
+    s.textContent = '#cccDemoBar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483646;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;background:#000;color:#fff;border-radius:16px;padding:7px 7px 7px 14px;font:600 12.5px/1.35 Heebo,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);direction:rtl}'
+      + '#cccDemoBar span{min-width:0;padding-inline-start:4px}#cccDemoBar .s{display:none}#cccDemoBar a{flex:none;background:#fff;color:#000;text-decoration:none;border-radius:999px;padding:6px 12px;white-space:nowrap}'
+      + '@media (max-width:560px){#cccDemoBar{font-size:12px;gap:8px}#cccDemoBar .l{display:none}#cccDemoBar .s{display:inline;white-space:nowrap}}'
       + '#cccDemoToast{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:2147483647;max-width:calc(100% - 32px);background:#fff;color:#000;border-radius:14px;padding:12px 16px;font:500 14px/1.45 Heebo,system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.3);direction:rtl;text-align:center}';
     document.head.appendChild(s);
     const b = document.createElement('div'); b.id = 'cccDemoBar'; b.setAttribute('role', 'note');
-    b.innerHTML = '<span></span><a target="_top">חזרה ל-CCC</a>';
+    b.innerHTML = '<span class="l"></span><span class="s">אתר הדגמה · טפסים לא נשלחים</span><a target="_top">חזרה ל-CCC</a>';
     b.firstChild.textContent = msg; b.lastChild.href = new URL('../../', location.href).href;
     document.body.appendChild(b);
   }
