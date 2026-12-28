@@ -10,23 +10,21 @@
         <a href="mailto:chiccheckcar@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="ltr">chiccheckcar@gmail.com</span></a>
       </div>
     </div>
-    <form class="form rv d1" id="leadForm" novalidate aria-describedby="formMsg">
-      <div class="f"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name" required maxlength="60"><p class="err" data-e="name"></p></div>
-      <div class="f"><label for="fAgency">שם הסוכנות</label><input id="fAgency" name="agency" autocomplete="organization" required maxlength="80"><p class="err" data-e="agency"></p></div>
-      <div class="f"><label for="fPhone">מספר טלפון</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="15" placeholder="050-0000000"><p class="err" data-e="phone"></p></div>
-      <div class="f"><label for="fStock">כמות רכבים במלאי</label>
-        <select id="fStock" name="stock" required><option value="">בחרו</option><option>עד 20 רכבים</option><option>21–50 רכבים</option><option>51–100 רכבים</option><option>מעל 100 רכבים</option></select><p class="err" data-e="stock"></p></div>
-      <div class="f full"><span class="lbl" id="siteL">האם יש לסוכנות אתר קיים?</span>
+    <form class="form rv d1" id="leadForm" data-lead-form data-source="contact" novalidate>
+      <div class="f"><label for="cName">שם מלא</label><input id="cName" name="name" autocomplete="name" required maxlength="80"><p class="err" data-e="name"></p></div>
+      <div class="f"><label for="cBiz">שם העסק</label><input id="cBiz" name="business" autocomplete="organization" required maxlength="100"><p class="err" data-e="business"></p></div>
+      <div class="f"><label for="cPhone">מספר טלפון</label><input id="cPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="15" placeholder="050-0000000"><p class="err" data-e="phone"></p></div>
+      <div class="f"><label for="cMail">דוא"ל <span class="opt">(לא חובה)</span></label><input id="cMail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="120"><p class="err" data-e="email"></p></div>
+      <div class="f"><label for="cType">סוג העסק</label><select id="cType" name="bizType" required><option value="">בחרו</option><option>סוכנות רכב</option><option>מגרש רכבים</option><option>טרייד-אין</option><option>מוסך</option><option>מרכז שירות</option><option>דיטיילינג ושטיפת רכבים</option><option>אביזרי רכב</option><option>צמיגייה</option><option>ליסינג והשכרה</option><option>עסק אחר בתחום הרכב</option></select><p class="err" data-e="bizType"></p></div>
+      <div class="f"><label for="cStock">כמות רכבים במלאי <span class="opt">(לא חובה)</span></label><select id="cStock" name="stock"><option value="">בחרו</option><option>עד 20 רכבים</option><option>21–50 רכבים</option><option>51–100 רכבים</option><option>מעל 100 רכבים</option><option>לא רלוונטי</option></select></div>
+      <div class="f"><label for="cService">איזה שירות מעניין אתכם?</label><select id="cService" name="service" required><option value="">בחרו</option><option>אתר לסוכנות רכב</option><option>אתר למגרש מכוניות וטרייד-אין</option><option>אתר למוסך או למרכז שירות</option><option>אתר לדיטיילינג ושטיפת רכבים</option><option>אתר לאביזרי רכב ושדרוגים</option><option>אתר לחברת ליסינג או השכרה</option><option>מערכת ניהול מלאי</option><option>מערכת קבלת לידים</option><option>תחזוקה ושירות חודשי</option><option>פתרון דיגיטלי אחר</option><option>עוד לא בטוחים, נשמח לייעוץ</option></select><p class="err" data-e="service"></p></div>
+      <div class="f"><label for="cPkg">חבילה <span class="opt">(לא חובה)</span></label><select id="cPkg" name="pkg"><option value="">בחרו</option><option>CCC STARTER</option><option>CCC PROFESSIONAL</option><option>CCC PREMIUM</option><option>לא בטוחים עדיין</option></select></div>
+      <div class="f full"><span class="lbl" id="siteL">האם יש לעסק אתר קיים?</span>
         <div class="seg" role="radiogroup" aria-labelledby="siteL"><label><input type="radio" name="hasSite" value="כן"><span>כן</span></label><label><input type="radio" name="hasSite" value="לא"><span>לא</span></label></div><p class="err" data-e="hasSite"></p></div>
-      <div class="f full"><label for="fService">איזה שירות מעניין אתכם?</label>
-        <select id="fService" name="service" required><option value="">בחרו</option>
-          <optgroup label="חבילות"><option>CCC STARTER</option><option>CCC PROFESSIONAL</option><option>CCC PREMIUM</option></optgroup>
-          <optgroup label="שירותים"><option>אתר לסוכנות רכב</option><option>אתר למגרש מכוניות וטרייד-אין</option><option>אתר למוסך או למרכז שירות</option><option>אתר לדיטיילינג ושטיפת רכבים</option><option>אתר לאביזרי רכב ושדרוגים</option><option>אתר לחברת ליסינג או השכרה</option><option>מערכת ניהול מלאי</option><option>מערכת קבלת לידים</option><option>תחזוקה ושירות חודשי</option><option>פתרון דיגיטלי אחר</option></optgroup>
-          <option>עוד לא בטוחים, נשמח לייעוץ</option></select><p class="err" data-e="service"></p></div>
-      <div class="f full"><label for="fMsg">הודעה <span class="opt">(לא חובה)</span></label><textarea id="fMsg" name="msg" maxlength="1000"></textarea></div>
-      <div class="f full"><label class="ck"><input type="checkbox" id="fOk" name="ok"><span>קראתי ואני מסכים/ה ל<a href="{{R}}privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. הפרטים ישמשו רק כדי לחזור אליי בנוגע לפנייה.</span></label><p class="err" data-e="ok"></p></div>
-      <button class="btn btn-k" type="submit" id="fSend">אני רוצה אתר לסוכנות שלי</button>
-      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      <div class="f full"><label for="cMsg">הודעה <span class="opt">(לא חובה)</span></label><textarea id="cMsg" name="msg" maxlength="2000"></textarea></div>
+      <div class="f full"><label class="ck"><input type="checkbox" name="ok"><span>קראתי ואני מסכים/ה ל<a href="{{R}}privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. הפרטים ישמשו רק כדי לחזור אליי בנוגע לפנייה.</span></label><p class="err" data-e="ok"></p></div>
+      <button class="btn btn-k" type="submit">אני רוצה אתר לסוכנות שלי</button>
+      <p class="form-msg" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>

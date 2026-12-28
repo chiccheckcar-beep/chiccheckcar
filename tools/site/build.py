@@ -30,7 +30,7 @@ NAV = [  # (key, label, route)
 PAGES = [
     ('index.html', 'home', 'home', f'{BRAND} | אתרים ומערכות דיגיטליות לסוכנויות רכב',
      'CCC בונה לסוכנויות רכב ולעסקים בעולם הרכב אתרים חכמים: קטלוג רכבים, עמודי רכב, ניהול מלאי וקבלת פניות, עם תחזוקה ושירות שוטף.',
-     {'hero': True, 'admin': True, 'fb': True}),
+     {'hero': True}),
     ('services/index.html', 'services', 'services', f'השירותים שלנו | {BRAND}',
      'אתרים לסוכנויות רכב, מגרשי מכוניות וטרייד-אין, מוסכים, דיטיילינג, אביזרי רכב, ליסינג והשכרה, ופתרונות דיגיטליים נוספים לעולם הרכב.', {}),
     ('demo/index.html', 'demo', 'demo', f'הדגמה: אתר לסוכנות רכב | {BRAND}',
@@ -53,6 +53,36 @@ PAGES = [
 
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>'
 
+
+
+BIZ_TYPES = ['סוכנות רכב', 'מגרש רכבים', 'טרייד-אין', 'מוסך', 'מרכז שירות', 'דיטיילינג ושטיפת רכבים', 'אביזרי רכב', 'צמיגייה',
+             'ליסינג והשכרה', 'עסק אחר בתחום הרכב']   # keep in sync with bizTypes() in firestore.rules
+
+
+def quick_form(source):
+    """Short lead form (CCC – LEAD CENTER) placed on a page with {{LEADFORM:<source>}}."""
+    p = 'q' + source
+    opts = ''.join(f'<option>{b}</option>' for b in BIZ_TYPES)
+    return f'''<section class="sec gray" aria-labelledby="{p}T">
+  <div class="wrap contact">
+    <div class="contact-side rv">
+      <p class="eyebrow">השאירו פרטים</p>
+      <h2 class="h2" id="{p}T">רוצים לשמוע עוד? <span class="dim">נחזור אליכם.</span></h2>
+      <p>השאירו שם וטלפון, ונחזור אליכם לשיחת היכרות קצרה.</p>
+    </div>
+    <form class="form rv d1" data-lead-form data-source="{source}" novalidate>
+      <div class="f"><label for="{p}Name">שם מלא</label><input id="{p}Name" name="name" autocomplete="name" required maxlength="80"><p class="err" data-e="name"></p></div>
+      <div class="f"><label for="{p}Phone">מספר טלפון</label><input id="{p}Phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="15" placeholder="050-0000000"><p class="err" data-e="phone"></p></div>
+      <div class="f"><label for="{p}Biz">שם העסק <span class="opt">(לא חובה)</span></label><input id="{p}Biz" name="business" autocomplete="organization" maxlength="100"></div>
+      <div class="f"><label for="{p}Type">סוג העסק</label><select id="{p}Type" name="bizType" required><option value="">בחרו</option>{opts}</select><p class="err" data-e="bizType"></p></div>
+      <div class="f full"><label for="{p}Msg">הודעה <span class="opt">(לא חובה)</span></label><textarea id="{p}Msg" name="msg" maxlength="2000" style="min-height:90px"></textarea></div>
+      <div class="f full"><label class="ck"><input type="checkbox" name="ok"><span>קראתי ואני מסכים/ה ל<a href="{{{{R}}}}privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></label><p class="err" data-e="ok"></p></div>
+      <button class="btn btn-k" type="submit">שליחת פרטים</button>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+'''
 
 def link(R, route):
     """Relative link to a route ('' = home)."""
@@ -77,7 +107,7 @@ def layout(out, key, body, title, desc, x):
     hero_pre = '<link rel="preload" as="image" href="media/bg.jpg">\n' if x.get('hero') else ''
     admin_css = f'<link rel="stylesheet" href="{A}assets/admin.css">\n' if x.get('admin') else ''
     scripts = ''
-    if x.get('fb'):
+    if x.get('fb') or 'data-lead-form' in body:
         scripts += f'<script src="{A}fb.js"></script>\n'
     if x.get('admin'):
         scripts += f'<script src="{A}terms.js"></script>\n'
@@ -134,7 +164,7 @@ def layout(out, key, body, title, desc, x):
         {''.join(f'<a href="{link(R, r)}">{l}</a>' for k, l, r in NAV)}
       </nav>
       <nav class="ftr-col" aria-label="מידע"><h2>מידע</h2>
-        <a href="{link(R, 'contact/')}">יצירת קשר</a><a href="{link(R, 'privacy.html')}">מדיניות פרטיות</a><a href="{link(R, 'terms.html')}">תנאי שימוש</a><a href="{link(R, 'accessibility.html')}">הצהרת נגישות</a><a href="{link(R, 'index.html')}#admin" rel="nofollow">כניסת מנהל</a>
+        <a href="{link(R, 'contact/')}">יצירת קשר</a><a href="{link(R, 'privacy.html')}">מדיניות פרטיות</a><a href="{link(R, 'terms.html')}">תנאי שימוש</a><a href="{link(R, 'accessibility.html')}">הצהרת נגישות</a><a href="{link(R, 'admin/')}" rel="nofollow">כניסת מנהל</a>
       </nav>
       <div class="ftr-col ftr-contact"><h2>דברו איתנו</h2>
         <a class="ftr-btn" href="https://wa.me/972545762802" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp</span></a>
@@ -148,7 +178,7 @@ def layout(out, key, body, title, desc, x):
 
 <a class="wa-fab" id="waFab" href="https://wa.me/972545762802" target="_blank" rel="noopener" aria-label="שיחה ב-WhatsApp">{WA_SVG}</a>
 {admin_html}
-{scripts}</body>
+{'<script>if (/^#admin/.test(location.hash)) location.replace("admin/" + location.hash.replace(/^#admin\\/?/, "#"));</script>' + chr(10) if key == 'home' else ''}{scripts}</body>
 </html>
 '''
     # links inside content must never be bare '#'
@@ -159,6 +189,7 @@ def layout(out, key, body, title, desc, x):
 def main():
     for out, key, name, title, desc, x in PAGES:
         body = open(os.path.join(SRC, 'pages', name + '.html'), encoding='utf-8').read()
+        body = re.sub(r'\{\{LEADFORM:([a-z]+)\}\}', lambda m: quick_form(m.group(1)), body)
         dst = os.path.join(SITE, out)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         open(dst, 'w', encoding='utf-8').write(layout(out, key, body, title, desc, x))

@@ -29,6 +29,10 @@
       if (!firebase.firestore) await load('firebase-firestore-compat.js');
       if (!firebase.apps.length) firebase.initializeApp(CFG);
       const auth = firebase.auth(), db = firebase.firestore();
+      // local tests only: ?emu=1 on localhost talks to the Firebase emulators instead of the live project
+      if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && (/[?&]emu=1/.test(location.search) || sessionStorage.getItem('ccc_emu'))){
+        sessionStorage.setItem('ccc_emu', '1'); auth.useEmulator('http://127.0.0.1:9099'); db.useEmulator('127.0.0.1', 8085);
+      }
       await new Promise(r => { const off = auth.onAuthStateChanged(() => { off(); r(); }); });
       return {auth, db};
     })();

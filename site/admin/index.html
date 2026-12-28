@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCC – LEAD CENTER | מרכז ניהול הפניות</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/leadcenter.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<!-- sign-in (owner and approved staff only; the data itself is protected by firestore.rules) -->
+<section class="lock" id="lock" aria-labelledby="lockT">
+  <div class="lock-card">
+    <img src="../media/mark.png" alt="" class="lock-mark" width="80" height="32">
+    <p class="brand">CCC – LEAD CENTER</p>
+    <h1 id="lockT">מרכז ניהול הפניות</h1>
+    <p class="mut">כל הפניות העסקיות של CCC במקום אחד.</p>
+    <div class="seg2" role="tablist" aria-label="כניסה">
+      <button type="button" role="tab" aria-selected="true" data-tab="in">כניסה</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="reg">בקשת גישה לצוות</button>
+    </div>
+    <form id="fIn" novalidate>
+      <label>דוא"ל<input type="email" id="inMail" autocomplete="username" dir="ltr" required></label>
+      <label>סיסמה<input type="password" id="inPw" autocomplete="current-password" dir="ltr" required></label>
+      <button class="btn k" type="submit">כניסה</button>
+      <button class="link" type="button" id="forgot">שכחתי סיסמה</button>
+    </form>
+    <form id="fReg" novalidate hidden>
+      <label>שם מלא<input id="rgName" autocomplete="name" required maxlength="60"></label>
+      <label>דוא"ל<input type="email" id="rgMail" autocomplete="email" dir="ltr" required></label>
+      <label>טלפון<input type="tel" id="rgPhone" autocomplete="tel" dir="ltr" maxlength="15"></label>
+      <label>סיסמה (6 תווים לפחות)<input type="password" id="rgPw" autocomplete="new-password" dir="ltr" required></label>
+      <button class="btn k" type="submit">שליחת בקשה</button>
+      <p class="mut small">הבקשה מגיעה לבעל המערכת. אחרי אישור תוכלו להיכנס.</p>
+    </form>
+    <p class="msg" id="lockMsg" role="status" aria-live="polite"></p>
+    <a class="back" href="../">→ חזרה לאתר</a>
+  </div>
+</section>
+
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <div class="top-brand"><img src="../media/mark.png" alt="" width="60" height="24"><div><b>CCC – LEAD CENTER</b><span>מרכז ניהול הפניות</span></div></div>
+      <nav class="tabs" aria-label="אזורים">
+        <button type="button" data-view="leads" aria-current="page">לידים <i class="badge" id="newBadge" hidden></i></button>
+        <button type="button" data-view="archive">ארכיון</button>
+        <button type="button" data-view="team" data-owner>צוות <i class="badge" id="teamBadge" hidden></i></button>
+        <button type="button" data-view="settings" data-owner>הגדרות</button>
+      </nav>
+      <div class="top-user"><span id="who"></span><button type="button" class="btn l sm" id="logout">יציאה</button></div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- LEADS -->
+    <section id="v-leads" class="view" aria-labelledby="hLeads">
+      <div class="head">
+        <div><h1 id="hLeads">מרכז ניהול הפניות</h1><p class="mut">כל הפניות העסקיות של CCC במקום אחד.</p></div>
+        <div class="head-acts"><button type="button" class="btn l sm" id="notifBtn">התראות בדפדפן</button><button type="button" class="btn l sm" id="csvBtn">ייצוא CSV</button><button type="button" class="btn l sm" id="jsonBtn" data-owner>גיבוי מלא (JSON)</button></div>
+      </div>
+      <p class="alert" id="dbAlert" hidden></p>
+      <div class="kpis" id="kpis"></div>
+      <div class="filters" role="search">
+        <input type="search" id="q" placeholder="חיפוש: שם, עסק, טלפון, דוא״ל" aria-label="חיפוש">
+        <select id="fDate" aria-label="תאריך"><option value="">כל התאריכים</option><option value="1">היום</option><option value="7">7 ימים אחרונים</option><option value="30">30 ימים אחרונים</option><option value="custom">טווח תאריכים…</option></select>
+        <span class="range" id="range" hidden><input type="date" id="dFrom" aria-label="מתאריך"><input type="date" id="dTo" aria-label="עד תאריך"></span>
+        <select id="fStatus" aria-label="סטטוס"><option value="">כל הסטטוסים</option></select>
+        <select id="fType" aria-label="סוג עסק"><option value="">כל סוגי העסקים</option></select>
+        <select id="fService" aria-label="שירות"><option value="">כל השירותים</option></select>
+        <select id="fSource" aria-label="מקור הפנייה"><option value="">כל המקורות</option></select>
+        <label class="chk"><input type="checkbox" id="fTest"> הצגת לידים של בדיקה</label>
+        <button type="button" class="btn l sm" id="fClear">ניקוי</button>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="table-wrap"><table class="tbl" id="tbl">
+        <thead><tr><th>#</th><th>התקבל</th><th>שם</th><th>עסק</th><th>סוג עסק</th><th>שירות / חבילה</th><th>מקור</th><th>סטטוס</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <p class="empty" id="empty" hidden>אין לידים שמתאימים לסינון.</p>
+    </section>
+
+    <!-- ARCHIVE: leads of the previous dealer site + requests saved before the new rules were published -->
+    <section id="v-archive" class="view" hidden aria-labelledby="hArc">
+      <div class="head"><div><h1 id="hArc">ארכיון</h1><p class="mut">פניות מהאתר הקודם (סוכנות Chick Chack Car), ופניות CCC שנשמרו לפני הפעלת המערכת החדשה. לקריאה בלבד. שום דבר לא נמחק.</p></div>
+        <div class="head-acts"><button type="button" class="btn l sm" id="arcCsv">ייצוא CSV</button></div></div>
+      <p class="count" id="arcCount"></p>
+      <div class="table-wrap"><table class="tbl"><thead><tr><th>תאריך</th><th>שם</th><th>טלפון</th><th>פרטים</th><th>סטטוס</th></tr></thead><tbody id="arcRows"></tbody></table></div>
+    </section>
+
+    <!-- TEAM (owner) -->
+    <section id="v-team" class="view" hidden aria-labelledby="hTeam">
+      <div class="head"><div><h1 id="hTeam">צוות</h1><p class="mut">בקשות גישה למרכז הלידים. רק בעל המערכת מאשר.</p></div></div>
+      <div id="teamList" class="cards"></div>
+    </section>
+
+    <!-- SETTINGS (owner) -->
+    <section id="v-settings" class="view" hidden aria-labelledby="hSet">
+      <div class="head"><div><h1 id="hSet">הגדרות</h1></div></div>
+      <div class="cards">
+        <div class="card"><h2>התראה בדוא"ל על ליד חדש</h2><p class="mut" id="mailState"></p>
+          <label class="switch"><input type="checkbox" id="mailOn"><span>שליחת דוא"ל על כל ליד חדש</span></label><p class="msg" id="setMsg" role="status"></p></div>
+        <div class="card"><h2>גיבוי</h2><p class="mut">"גיבוי מלא (JSON)" בעמוד הלידים מוריד את כל הלידים והיסטוריית הפעולות לקובץ. מומלץ להוריד גיבוי פעם בשבוע, ולהפעיל גם גיבוי אוטומטי במסוף Firebase (Firestore → Backups).</p></div>
+        <div class="card"><h2>אבטחה</h2><p class="mut">הגישה לנתונים נאכפת בשרת (כללי האבטחה של Firestore): רק בעל המערכת וצוות מאושר רואים לידים, ורק בעל המערכת משנה סטטוס ומוחק. האתר לא מכיל מפתחות פרטיים.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- lead card -->
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="drawer-bg" data-close></div>
+  <article class="drawer-panel">
+    <div class="drawer-head"><button type="button" class="btn l sm" data-close>→ חזרה לרשימה</button><span class="mut" id="dNum"></span></div>
+    <div id="dBody"></div>
+  </article>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="../fb.js"></script>
+<script src="../assets/leadcenter.js"></script>
+</body>
+</html>

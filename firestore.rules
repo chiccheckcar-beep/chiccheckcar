@@ -1,5 +1,5 @@
 rules_version = '2';
-// Who may read and write what in the ChicCheckCar database.
+// Who may read and write what in the CCC database (CCC – LEAD CENTER + the archive of the previous dealer site).
 // Paste into Firebase console -> Firestore Database -> Rules -> Publish.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -14,7 +14,8 @@ service cloud.firestore {
     function isTeam() { return isOwner() || isStaff(); }
     function self(id) { return signedIn() && request.auth.uid == id; }
 
-    // Leads: the owner and approved staff see and manage all of them.
+    // ARCHIVE — leads of the previous dealer site (and CCC requests saved before the LEAD CENTER rules were published).
+    // Kept as they were. The owner and approved staff see and manage all of them.
     // A customer (anonymous visitor or signed-in account; the doc id is their uid) can read and write only their own lead,
     // and cannot set team-only fields: a status other than new/cold, merge marks, or the audit test flag after creation.
     function customerStatusOk() {
@@ -50,6 +51,80 @@ service cloud.firestore {
     match /approvals/{id} {
       allow read: if isOwner() || self(id);
       allow write: if isOwner();
+    }
+
+    // ===== CCC – LEAD CENTER (2026-12-28) =====
+    // One document per lead: ccc_leads/<num>, numbered 1, 2, 3... through ccc_meta/counter.
+    // Every form on the site creates a lead in ONE transaction: counter +1, the lead, and ccc_sids/<submission id>
+    // (the submission id is created once per form, so a double click or a resend can never create a second lead).
+    // These rules are the server-side validation: wrong or extra fields, a bad phone, a status other than "new"
+    // or a reused submission are refused. Only the owner and approved staff can read leads.
+    function leadStatuses() { return ['new', 'contacted', 'waiting', 'quote', 'negotiation', 'won', 'lost']; }
+    function bizTypes() { return ['סוכנות רכב', 'מגרש רכבים', 'טרייד-אין', 'מוסך', 'מרכז שירות', 'דיטיילינג ושטיפת רכבים',
+                                  'אביזרי רכב', 'צמיגייה', 'ליסינג והשכרה', 'עסק אחר בתחום הרכב']; }
+    function leadSources() { return ['contact', 'quote', 'package', 'home', 'services', 'demo', 'process', 'pricing', 'about', 'faq']; }
+    function packages() { return ['', 'CCC STARTER', 'CCC PROFESSIONAL', 'CCC PREMIUM', 'לא בטוחים עדיין']; }
+    function str(d, k, min, max) { return d.get(k, '') is string && d.get(k, '').size() >= min && d.get(k, '').size() <= max; }
+    function leadFieldsOk(d) {
+      return str(d, 'name', 2, 80) && d.phone is string && d.phone.matches('^0[0-9]{8,9}$')
+        && str(d, 'email', 0, 120) && (d.get('email', '') == '' || d.get('email', '').matches('^[^@ ]+@[^@ ]+[.][A-Za-z]{2,}$'))
+        && str(d, 'business', 0, 100) && d.bizType in bizTypes() && str(d, 'service', 0, 100) && d.get('pkg', '') in packages()
+        && str(d, 'msg', 0, 2000)
+        && (!('extra' in d) || (d.extra is map && d.extra.keys().hasOnly(['stock', 'hasSite'])
+              && d.extra.get('stock', '') is string && d.extra.get('stock', '').size() <= 40
+              && d.extra.get('hasSite', '') is string && d.extra.get('hasSite', '').size() <= 10));
+    }
+    function counterPath() { return /databases/$(database)/documents/ccc_meta/counter; }
+    function validNewLead(id) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['num', 'name', 'business', 'phone', 'email', 'bizType', 'service', 'pkg', 'source', 'page', 'msg',
+                               'extra', 'status', 'notes', 'history', 'createdAt', 'createdBy', 'sid', 'test'])
+        && d.keys().hasAll(['num', 'name', 'phone', 'bizType', 'source', 'page', 'status', 'history', 'createdAt', 'createdBy', 'sid'])
+        && d.num is int && id == string(d.num) && getAfter(counterPath()).data.n == d.num
+        && leadFieldsOk(d)
+        && d.source in leadSources() && str(d, 'page', 1, 120)
+        && d.status == 'new' && d.get('notes', '') == ''
+        && d.history is list && d.history.size() == 1
+        && d.createdAt == request.time && d.createdBy == request.auth.uid
+        && d.sid is string && d.sid.matches('^[A-Za-z0-9]{12,40}$')
+        && !exists(/databases/$(database)/documents/ccc_sids/$(d.sid))
+        && existsAfter(/databases/$(database)/documents/ccc_sids/$(d.sid))
+        && (!('test' in d) || d.test is bool);
+    }
+    function validLeadUpdate() {
+      let d = request.resource.data;
+      let ch = d.diff(resource.data).affectedKeys();
+      return ch.hasOnly(['name', 'business', 'phone', 'email', 'bizType', 'service', 'pkg', 'msg', 'status', 'notes', 'history',
+                         'updatedAt', 'updatedBy'])
+        && leadFieldsOk(d) && d.status in leadStatuses()
+        && (isOwner() || !ch.hasAny(['status']))          // only the owner changes a status (owner's rule, 2026-10-25)
+        && d.notes is string && d.notes.size() <= 5000
+        && d.history is list && d.history.size() <= 500 && d.history.size() >= resource.data.history.size()
+        && d.updatedAt == request.time && d.updatedBy == request.auth.uid;
+    }
+    match /ccc_leads/{id} {
+      allow read: if isTeam();
+      allow create: if signedIn() && validNewLead(id);
+      allow update: if isTeam() && validLeadUpdate();
+      allow delete: if isOwner();
+    }
+    match /ccc_meta/counter {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1
+        && existsAfter(/databases/$(database)/documents/ccc_leads/1);
+      allow update: if signedIn() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1
+        && existsAfter(/databases/$(database)/documents/ccc_leads/$(string(request.resource.data.n)));
+    }
+    match /ccc_sids/{sid} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['num']) && request.resource.data.num is int
+        && getAfter(/databases/$(database)/documents/ccc_leads/$(string(request.resource.data.num))).data.sid == sid;
+    }
+    // Lead center settings (e-mail notification on/off). Visitors' forms read it; only the owner changes it.
+    match /ccc_meta/settings {
+      allow get: if signedIn();
+      allow write: if isOwner() && request.resource.data.keys().hasOnly(['emailNotify', 'updatedAt'])
+        && request.resource.data.emailNotify is bool;
     }
   }
 }

@@ -14,9 +14,8 @@ Nothing of it is on the live site any more; restore files from that branch if th
 tools/site/build.py   python3 tools/site/build.py  -> builds every page below from ONE layout (head, nav, footer).
 tools/site/pages/     The content of each page (home, services, demo, process, pricing, about, faq, contact, privacy, terms,
                       accessibility, 404). {{R}} = relative path to the site root. Edit these, then run build.py.
-tools/site/partials/admin.html   Markup of the leads center, injected into the home page only.
 site/
-  index.html          /            home + the LEADS CENTER (index.html#admin, team only)   GENERATED
+  index.html          /            home (old #admin links redirect to admin/)               GENERATED
   services/index.html /services    7 services, each with a mockup, what's included, benefits, quote button   GENERATED
   demo/index.html     /demo        the demo: the old dealer site live in a device frame (iframe) GENERATED
   demo/site/          /demo/site/  DEMO COPY of the previous dealer site (owner, 2026-12-28: "לאתר הדמיה תשים את אתר הרכב
@@ -32,7 +31,7 @@ site/
   privacy.html, terms.html, accessibility.html, 404.html, sitemap.xml                       GENERATED
   assets/site.css     the one stylesheet for all pages
   assets/app.js       header, mobile menu, hero video, reveal, FAQ, contact form (saves to Firestore)
-  assets/admin.css, assets/admin.js   leads center, moved unchanged from the dealer site (+ agency label / block)
+  admin/index.html, assets/leadcenter.js, assets/leadcenter.css   CCC – LEAD CENTER (see below)
   fb.js               Firebase connection (see Data layer). terms.js: CCC_STAGES used by the leads center drawer.
   media/              bg.jpg + bg-960.jpg (home hero background), about.jpg, mark.png, demo/ (8 white car photos, used by the services mockups)
   logo.png, logo-wide.png, favicons, robots.txt
@@ -73,14 +72,36 @@ Colours: #000, #fff, ink #1d1d1f, muted #6e6e73, line #d2d2d7, soft #f5f5f7. Wha
   and 'extra costs', the about values, and the legal pages.
 - Contact: WhatsApp / phone 054-576-2802 (972545762802), e-mail chiccheckcar@gmail.com.
 
-## Contact form
+## CCC – LEAD CENTER (owner, 2026-12-28: "מרכז הלידים הראשי והכללי של CCC")
 
-The form (#leadForm on /contact, assets/app.js) saves for real: Firestore leads/<visitor uid> (anonymous Firebase sign-in), one request in reqs[] per
-submit with src 'agency' and an `agency` object {name, agency, phone, stock, hasSite, service, msg}; detail = one-line summary.
-Success is shown only after the transaction succeeded; on failure the visitor gets a prefilled WhatsApp link instead.
-After saving, an EmailJS notification goes to the owner (cccFb.NOTIFY in fb.js). The leads center shows these requests with the
-source label "פנייה מסוכנות (אתר CCC)" and a "פרטי הסוכנות" block in the lead page. No change to firestore.rules was needed.
-Tests: set test:true on the doc (the leads center hides test docs) and block api.emailjs.com.
+Admin app: site/admin/index.html + assets/leadcenter.js + assets/leadcenter.css (noindex, robots disallow). Footer "כניסת מנהל" and
+old links index.html#admin[/lead/x] redirect there. Sign-in = Firebase email/password: the owner (OWNER email) or approved staff
+(accounts/<uid> request -> owner approves in the "צוות" tab -> approvals/<uid> {status}). Name "CCC – LEAD CENTER", title
+"מרכז ניהול הפניות", description "כל הפניות העסקיות של CCC במקום אחד". Black/white/grey, RTL, desktop + phone.
+
+Data (Firestore, real-time):
+- ccc_leads/<num> — one doc per lead: num (auto 1,2,3 via ccc_meta/counter), name, business, phone, email, bizType, service, pkg,
+  source, page, msg, extra{stock,hasSite}, status, notes (manager notes), history[{ts,by,action}], createdAt (server time),
+  createdBy, sid, updatedAt, updatedBy, test?. Statuses: new חדש, contacted נוצר קשר, waiting ממתין לתשובה, quote נשלחה הצעת מחיר,
+  negotiation במשא ומתן, won נסגר – לקוח, lost לא רלוונטי. Business types: 10 (list in firestore.rules bizTypes(), build.py
+  BIZ_TYPES, leadcenter.js BIZ — keep in sync). Sources: contact, quote (?service=), package (?pkg=), home, services, demo, process,
+  pricing, about, faq.
+- ccc_sids/<sid> — one per form submission; the lead is created in ONE transaction with the counter and the sid, so a double
+  click or a resend can't create two leads. ccc_meta/settings {emailNotify} (owner switch in "הגדרות").
+- firestore.rules validate every field on the server (types, lengths, phone ^0\d{8,9}$, enums, status 'new' on create,
+  server timestamp, exact counter). Only team reads; only the OWNER changes a status or deletes; staff edit details/notes.
+- THE OWNER MUST PUBLISH firestore.rules (Firebase console -> Firestore -> Rules -> Publish). Until then (checked 2026-12-28:
+  not published) window.CCCLeads.submit falls back to the old leads/<uid> collection (reqs[] item, src 'agency') so nothing is
+  lost; the lead center shows those in "ארכיון".
+Forms: every <form data-lead-form data-source=...> (contact page full form; quick form {{LEADFORM:x}} on services, demo, process,
+about) goes through window.CCCLeads (assets/app.js). Success shows the lead number only after a real save; on failure a prefilled
+WhatsApp link. "בואו נדבר" buttons open WhatsApp (no data -> not a lead).
+Lead center: KPIs (total, new <24h, in progress, quotes, won, untreated >24h, conversion %), filters (search, date/range, status,
+type, service/package, source, test leads), table (cards on phones), lead card (WhatsApp, call, copy, edit details, status,
+notes, history, delete), live toast + badge + optional browser notification for new leads, CSV export, full JSON backup (owner),
+archive tab = the old leads collection (dealer site + fallback), read-only. E-mail: EmailJS (cccFb.NOTIFY; public keys only).
+Backups: JSON export button; Firestore scheduled backups need the owner's Firebase console (Blaze plan).
+Tests: tools/tests (emulators). The old dealer leads-center code is in git history (assets/admin.js before 2026-12-28).
 
 ## Data layer — Firebase (from the dealer site; the leads center still uses all of it)
 

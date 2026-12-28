@@ -1,6 +1,6 @@
-/* CCC – Chick Chack Car: behaviour shared by every page (header, menu, hero video, reveal, contact form).
-   The contact form (contact/ page) saves to Firestore through fb.js: leads/<visitor uid>, one request per submit,
-   the same data the leads center (index.html#admin) reads. Success is shown only after the save really succeeded. */
+/* CCC – Chick Chack Car: behaviour shared by every page (header, menu, hero video, reveal, lead forms).
+   Lead forms save to CCC – LEAD CENTER (see window.CCCLeads below),
+   the data the leads center (admin/) reads. Success is shown only after the save really succeeded. */
 (function(){
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,68 +40,126 @@
   $$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.faq details[open]').forEach(o => { if (o !== d) o.open = false; }); }));
   if (location.hash && $('.faq')){ const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; }
 
-  /* ---------- contact form ---------- */
-  const form = $('#leadForm'); if (!form) return;
-  const msg = $('#formMsg'), send = $('#fSend');
-  // a package or service chosen on another page arrives as ?service=...
-  try { const want = new URLSearchParams(location.search).get('service'); const s = $('#fService');
-    if (want && s && [...s.options].some(o => o.value === want)) s.value = want; } catch(e) {}
-  const phoneOk = v => /^0(5\d|[2-4]|[89]|7\d)\d{7}$/.test(v);
-  function err(k, t){ const p = form.querySelector('[data-e="' + k + '"]'); if (p) p.textContent = t || ''; const i = {name:'#fName', agency:'#fAgency', phone:'#fPhone', stock:'#fStock', service:'#fService'}[k]; if (i) $(i).classList.toggle('bad', !!t); return !t; }
-  form.addEventListener('input', e => { const k = {fName:'name', fAgency:'agency', fPhone:'phone', fStock:'stock', fService:'service', fOk:'ok'}[e.target.id] || (e.target.name === 'hasSite' ? 'hasSite' : ''); if (k) err(k, ''); });
-  form.addEventListener('change', e => { if (e.target.name === 'hasSite') err('hasSite', ''); if (e.target.id === 'fOk') err('ok', ''); if (e.target.matches('select')) err(e.target.id === 'fStock' ? 'stock' : 'service', ''); });
 
-  async function saveLead(a){
-    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
-    const id = await user.id(); const ref = db.collection('leads').doc(id);
-    const now = new Date().toISOString(), rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const detail = ('פנייה מסוכנות: ' + a.agency + ' · ' + a.service + ' · מלאי ' + a.stock + ' · אתר קיים: ' + a.hasSite).slice(0, 300);
+})();
+
+/* CCC – LEAD CENTER: the one way every form on the site creates a lead.
+   Saves to Firestore ccc_leads/<number> in one transaction with the counter (ccc_meta/counter) and the submission id
+   (ccc_sids/<sid>): the same form can never create two leads. firestore.rules validate every field on the server.
+   If the new rules are not published yet (permission denied), the lead is saved in the old leads collection instead,
+   so no inquiry is lost; the leads center shows those under "ארכיון". Success is shown only after a real save. */
+window.CCCLeads = (function(){
+  const WA = '972545762802';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const newSid = () => { const a = new Uint8Array(12); crypto.getRandomValues(a); return [...a].map(b => b.toString(36).padStart(2, '0')).join('').replace(/[^a-z0-9]/gi, '').slice(0, 20).padEnd(16, 'x'); };
+  const phoneOk = v => /^0(5\d|[2-4]|[89]|7\d)\d{7}$/.test(v);
+  const mailOk = v => !v || /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(v);
+  const SOURCES = {contact: 'טופס יצירת קשר', quote: 'בקשת הצעת מחיר', package: 'בחירת חבילה', home: 'עמוד הבית', services: 'עמוד השירותים',
+    demo: 'עמוד ההדגמה', process: 'עמוד תהליך העבודה', pricing: 'עמוד החבילות', about: 'עמוד אודות', faq: 'עמוד השאלות'};
+
+  async function settings(db){ try { const d = await db.collection('ccc_meta').doc('settings').get(); return d.exists ? d.data() : {}; } catch(e) { return {}; } }
+  function notify(a, num){
+    try { const N = window.cccFb && cccFb.NOTIFY;
+      if (N && N.publicKey && N.serviceId && N.templateId) fetch('https://api.emailjs.com/api/v1.0/email/send', {method: 'POST', headers: {'Content-Type': 'application/json'}, keepalive: true,
+        body: JSON.stringify({service_id: N.serviceId, template_id: N.templateId, user_id: N.publicKey, template_params: {name: a.name, phone: a.phone,
+          car: (num ? 'ליד #' + num + ' · ' : '') + [a.business, a.bizType, a.service || a.pkg].filter(Boolean).join(' · '),
+          type: SOURCES[a.source] || a.source, time: new Date().toLocaleString('he-IL'), link: 'https://www.chiccheckcar.co.il/admin/'}})}).catch(() => {});
+    } catch(e) {}
+  }
+  // the old way (leads/<uid> with a request list): used only while the new rules are not published
+  async function saveLegacy(db, uid, a){
+    const ref = db.collection('leads').doc(uid), now = new Date().toISOString(), rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const detail = ('פנייה מאתר CCC: ' + [a.business, a.bizType, a.service, a.pkg].filter(Boolean).join(' · ')).slice(0, 300);
     await db.runTransaction(async tx => {
       const ex = await tx.get(ref), cur = ex.exists ? (ex.data() || {}) : {};
-      const rq = {rid, ts: now, src: 'agency', car: '', detail, name: a.name, phone: a.phone, city: '', status: 'new', note: '', unseen: true, agency: a};
-      const history = (Array.isArray(cur.history) ? cur.history : []).concat([{ts: now, src: 'agency', car: '', detail}]).slice(-40);
-      const data = {name: a.name, phone: a.phone, src: 'agency', ts: now, history, last: detail, unseen: true,
-        reqs: (Array.isArray(cur.reqs) ? cur.reqs : []).concat([rq]).slice(-60)};
+      if ((cur.reqs || []).some(q => q.sid === a.sid)) return;
+      const rq = {rid, sid: a.sid, ts: now, src: 'agency', car: '', detail, name: a.name, phone: a.phone, city: '', status: 'new', note: '', unseen: true,
+        agency: {name: a.name, agency: a.business, phone: a.phone, email: a.email, bizType: a.bizType, service: a.service, pkg: a.pkg, source: a.source, page: a.page, msg: a.msg}};
+      const data = {name: a.name, phone: a.phone, src: 'agency', ts: now, last: detail, unseen: true,
+        history: (cur.history || []).concat([{ts: now, src: 'agency', car: '', detail}]).slice(-40), reqs: (cur.reqs || []).concat([rq]).slice(-60)};
       if (ex.exists){ if (!cur.status || ['cold', 'lost', 'noans'].includes(cur.status)) data.status = 'new'; tx.update(ref, data); }
       else tx.set(ref, Object.assign({status: 'new', city: '', car: ''}, data));
     });
-    // e-mail the owner (EmailJS, set in fb.js); never blocks or fails the saved request
-    try { const N = window.cccFb && cccFb.NOTIFY;
-      if (N && N.publicKey && N.serviceId && N.templateId) fetch('https://api.emailjs.com/api/v1.0/email/send', {method: 'POST', headers: {'Content-Type': 'application/json'}, keepalive: true,
-        body: JSON.stringify({service_id: N.serviceId, template_id: N.templateId, user_id: N.publicKey, template_params: {name: a.name, phone: a.phone, car: a.agency + ' · ' + a.service,
-          type: 'פנייה מסוכנות (אתר CCC)', time: new Date().toLocaleString('he-IL'), link: 'https://www.chiccheckcar.co.il/index.html#admin'}})}).catch(() => {});
-    } catch(e) {}
+  }
+  async function submit(a){
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    const uid = await user.id();
+    const lead = {name: a.name, business: a.business || '', phone: a.phone, email: a.email || '', bizType: a.bizType, service: a.service || '',
+      pkg: a.pkg || '', source: a.source, page: a.page, msg: a.msg || '', status: 'new', notes: '', sid: a.sid, createdBy: uid,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      history: [{ts: new Date().toISOString(), by: 'אתר', action: 'הפנייה התקבלה מ' + (SOURCES[a.source] || a.source) + ' (' + a.page + ')'}]};
+    if (a.extra && (a.extra.stock || a.extra.hasSite)) lead.extra = {stock: a.extra.stock || '', hasSite: a.extra.hasSite || ''};
+    if (a.test) lead.test = true;
+    let num = 0;
+    try {
+      const sidRef = db.collection('ccc_sids').doc(a.sid), ctr = db.collection('ccc_meta').doc('counter');
+      num = await db.runTransaction(async tx => {
+        const s = await tx.get(sidRef); if (s.exists) return s.data().num;          // already saved: never twice
+        const c = await tx.get(ctr); const n = (c.exists ? c.data().n : 0) + 1;
+        tx.set(ctr, {n}); tx.set(db.collection('ccc_leads').doc(String(n)), Object.assign({num: n}, lead)); tx.set(sidRef, {num: n});
+        return n;
+      });
+    } catch(e) {
+      if (!e || e.code !== 'permission-denied') throw e;
+      await saveLegacy(db, uid, a);                                                   // new rules not published yet
+    }
+    const st = await settings(db);
+    if (st.emailNotify !== false) notify(a, num);
+    return num;
   }
 
-  form.addEventListener('submit', async e => {
-    e.preventDefault(); if (send.disabled) return;
-    const v = id => $(id).value.trim();
-    const a = {name: v('#fName').slice(0, 60), agency: v('#fAgency').slice(0, 80), phone: v('#fPhone').replace(/\D/g, '').replace(/^972/, '0'),
-      stock: v('#fStock'), hasSite: (form.querySelector('[name=hasSite]:checked') || {}).value || '', service: v('#fService'), msg: v('#fMsg').slice(0, 1000)};
-    const ok = [
-      err('name', a.name.split(/\s+/).filter(Boolean).length >= 2 ? '' : 'כתבו שם פרטי ושם משפחה.'),
-      err('agency', a.agency.length >= 2 ? '' : 'כתבו את שם הסוכנות.'),
-      err('phone', phoneOk(a.phone) ? '' : 'הזינו מספר טלפון תקין, לדוגמה 0501234567.'),
-      err('stock', a.stock ? '' : 'בחרו כמות רכבים.'),
-      err('hasSite', a.hasSite ? '' : 'בחרו כן או לא.'),
-      err('service', a.service ? '' : 'בחרו שירות.'),
-      err('ok', $('#fOk').checked ? '' : 'צריך לאשר את מדיניות הפרטיות כדי לשלוח.')
-    ].every(Boolean);
-    if (!ok){ const f = form.querySelector('.err:not(:empty)'); const i = f && f.closest('.f').querySelector('input,select,textarea'); if (i) i.focus(); return; }
-    send.disabled = true; send.textContent = 'שולחים…'; msg.textContent = '';
-    try {
-      await Promise.race([saveLead(a), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 15000))]);
-      form.innerHTML = '<div class="form-done" role="status" tabindex="-1"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="none" stroke="#000" stroke-width="1.5"/><path d="m18 29 7 7 14-15" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-        + '<h3>הפנייה התקבלה.</h3><p>תודה, ' + esc(a.name.split(/\s+/)[0]) + '. נחזור אליכם בהקדם למספר <span class="ltr">' + esc(a.phone) + '</span>.</p>'
-        + '<a class="btn btn-l" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('שלום, השארתי פרטים באתר CCC עבור ' + a.agency + '.') + '" target="_blank" rel="noopener">רוצים מענה מהיר? כתבו לנו ב-WhatsApp</a></div>';
-      form.querySelector('.form-done').focus();
-    } catch(x) {
-      send.disabled = false; send.textContent = 'אני רוצה אתר לסוכנות שלי';
-      const t = 'שלום, אני ' + a.name + ' מ' + a.agency + '.\nטלפון: ' + a.phone + '\nמלאי: ' + a.stock + '\nאתר קיים: ' + a.hasSite + '\nשירות: ' + a.service + (a.msg ? '\n' + a.msg : '');
-      msg.innerHTML = 'הפנייה לא נשמרה בגלל תקלת חיבור. אפשר לנסות שוב, או <a href="https://wa.me/' + WA + '?text=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">לשלוח את הפרטים ב-WhatsApp</a>.';
-    }
-  });
+  function wire(form){
+    const q = n => form.querySelector('[name="' + n + '"]');
+    const msg = form.querySelector('.form-msg'), send = form.querySelector('[type=submit]'), label = send.textContent;
+    const source0 = form.dataset.source || 'contact';
+    let sid = newSid();
+    // a package or service chosen on another page arrives as ?service=... / ?pkg=...
+    try { const u = new URLSearchParams(location.search);
+      const sv = u.get('service'), pk = u.get('pkg');
+      if (sv && q('service') && [...q('service').options].some(o => o.value === sv)) q('service').value = sv;
+      if (pk && q('pkg') && [...q('pkg').options].some(o => o.value === pk)) q('pkg').value = pk;
+    } catch(e) {}
+    const source = () => { try { const u = new URLSearchParams(location.search); if (u.get('pkg')) return 'package'; if (u.get('service')) return 'quote'; } catch(e) {} return source0; };
+    function err(n, t){ const p = form.querySelector('[data-e="' + n + '"]'); if (p) p.textContent = t || ''; const i = q(n); if (i && i.type !== 'radio' && i.type !== 'checkbox') i.classList.toggle('bad', !!t); return !t; }
+    form.addEventListener('input', e => { if (e.target.name) err(e.target.name, ''); });
+    form.addEventListener('change', e => { if (e.target.name) err(e.target.name, ''); });
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); if (send.disabled) return;
+      const v = n => (q(n) && q(n).type !== 'radio' ? q(n).value : (form.querySelector('[name="' + n + '"]:checked') || {}).value || '').trim();
+      const a = {name: v('name').slice(0, 80), business: v('business').slice(0, 100), phone: v('phone').replace(/\D/g, '').replace(/^972/, '0'),
+        email: v('email').slice(0, 120), bizType: v('bizType'), service: v('service').slice(0, 100), pkg: v('pkg'), msg: v('msg').slice(0, 2000),
+        extra: {stock: v('stock'), hasSite: v('hasSite')}, source: source(), page: (location.pathname.replace(/index\.html$/, '') || '/').slice(0, 120), sid};
+      const checks = [
+        err('name', a.name.split(/\s+/).filter(Boolean).length >= 2 ? '' : 'כתבו שם פרטי ושם משפחה.'),
+        q('business') && q('business').required ? err('business', a.business.length >= 2 ? '' : 'כתבו את שם העסק.') : true,
+        err('phone', phoneOk(a.phone) ? '' : 'הזינו מספר טלפון תקין, לדוגמה 0501234567.'),
+        q('email') ? err('email', mailOk(a.email) ? '' : 'הזינו כתובת דוא"ל תקינה, או השאירו ריק.') : true,
+        err('bizType', a.bizType ? '' : 'בחרו את סוג העסק.'),
+        q('service') && q('service').required ? err('service', a.service ? '' : 'בחרו שירות.') : true,
+        form.querySelector('[name=hasSite]') ? err('hasSite', a.extra.hasSite ? '' : 'בחרו כן או לא.') : true,
+        err('ok', q('ok').checked ? '' : 'צריך לאשר את מדיניות הפרטיות כדי לשלוח.')
+      ].every(Boolean);
+      if (!ok_(checks)) return;
+      send.disabled = true; send.textContent = 'שולחים…'; if (msg) msg.textContent = '';
+      try {
+        const num = await Promise.race([submit(a), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 20000))]);
+        form.innerHTML = '<div class="form-done" role="status" tabindex="-1"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="none" stroke="#000" stroke-width="1.5"/><path d="m18 29 7 7 14-15" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          + '<h3>הפנייה התקבלה.</h3><p>תודה, ' + esc(a.name.split(/\s+/)[0]) + '. נחזור אליכם בהקדם למספר <span class="ltr">' + esc(a.phone) + '</span>.' + (num ? ' מספר הפנייה: <b class="ltr">#' + num + '</b>.' : '') + '</p>'
+          + '<a class="btn btn-l" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('שלום, השארתי פרטים באתר CCC' + (num ? ' (פנייה #' + num + ')' : '') + '.') + '" target="_blank" rel="noopener">רוצים מענה מהיר? כתבו לנו ב-WhatsApp</a></div>';
+        form.querySelector('.form-done').focus();
+      } catch(x) {
+        send.disabled = false; send.textContent = label;              // same sid: a retry can never create a second lead
+        const t = 'שלום, אני ' + a.name + (a.business ? ' מ' + a.business : '') + '.\nטלפון: ' + a.phone + (a.bizType ? '\nסוג העסק: ' + a.bizType : '') + (a.service ? '\nשירות: ' + a.service : '') + (a.pkg ? '\nחבילה: ' + a.pkg : '') + (a.msg ? '\n' + a.msg : '');
+        if (msg) msg.innerHTML = 'הפנייה לא נשמרה בגלל תקלת חיבור. אפשר לנסות שוב, או <a href="https://wa.me/' + WA + '?text=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">לשלוח את הפרטים ב-WhatsApp</a>.';
+      }
+    });
+    function ok_(good){ if (good) return true; const f = form.querySelector('.err:not(:empty)'); const i = f && f.closest('.f').querySelector('input,select,textarea'); if (i) i.focus(); return false; }
+  }
+  return {submit, wire, SOURCES};
 })();
+/* every form with data-lead-form -> CCC – LEAD CENTER */
+document.querySelectorAll('form[data-lead-form]').forEach(f => window.CCCLeads.wire(f));
+
 
 /* demo frame: desktop / mobile switch */
 document.querySelectorAll('[data-dev]').forEach(b => b.addEventListener('click', () => {

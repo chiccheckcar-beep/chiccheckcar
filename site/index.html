@@ -22,7 +22,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap">
 <link rel="preload" as="image" href="media/bg.jpg">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/admin.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"CCC – Chick Chack Car","alternateName":"צ'יק צ'אק רכב","description":"בניית אתרים ומערכות דיגיטליות לסוכנויות רכב ולעסקים בעולם הרכב בישראל.","url":"https://www.chiccheckcar.co.il/","logo":"https://www.chiccheckcar.co.il/logo.png","image":"https://www.chiccheckcar.co.il/media/bg.jpg","email":"chiccheckcar@gmail.com","telephone":"+972-54-576-2802","areaServed":{"@type":"Country","name":"Israel"},"inLanguage":"he"}
 </script>
@@ -174,7 +173,7 @@
         <a href="./">ראשי</a><a href="services/">השירותים שלנו</a><a href="demo/">הדגמה</a><a href="process/">תהליך העבודה</a><a href="pricing/">חבילות</a><a href="about/">אודות</a><a href="faq/">שאלות ותשובות</a>
       </nav>
       <nav class="ftr-col" aria-label="מידע"><h2>מידע</h2>
-        <a href="contact/">יצירת קשר</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="index.html#admin" rel="nofollow">כניסת מנהל</a>
+        <a href="contact/">יצירת קשר</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="admin/" rel="nofollow">כניסת מנהל</a>
       </nav>
       <div class="ftr-col ftr-contact"><h2>דברו איתנו</h2>
         <a class="ftr-btn" href="https://wa.me/972545762802" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
@@ -187,95 +186,8 @@
 </footer>
 
 <a class="wa-fab" id="waFab" href="https://wa.me/972545762802" target="_blank" rel="noopener" aria-label="שיחה ב-WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
-<button type="button" class="leads-fab" id="leadsFab" hidden>לידים</button>
-<div class="adm" id="adm" hidden role="dialog" aria-modal="true" aria-label="כניסת מנהלים">
-  <div class="adm-top-bar">
-    <span class="adm-logo" role="img" aria-label="Chick Chack Car"></span>
-    <nav class="adm-menu"><span class="on">לידים</span></nav>
-    <span class="adm-who" id="admWho" hidden></span>
-    <button type="button" class="adm-ghost adm-out" id="admLogout" hidden>יציאה</button>
-    <button type="button" class="adm-x" id="admClose" aria-label="סגירה וחזרה לאתר">×</button>
-  </div>
-  <div class="adm-locked" id="admLocked" hidden>
-    <div class="adm-auth">
-      <h3 id="admAuthT">אזור אישי לצוות</h3>
-      <p class="adm-auth-sub" id="admAuthSub">כניסה לסוכנים ועובדי Chick Chack Car</p>
-      <div class="adm-auth-tabs" id="admAuthTabs" role="tablist">
-        <button type="button" class="on" data-auth="login">התחברות</button>
-        <button type="button" data-auth="reg">יצירת חשבון</button>
-      </div>
-      <form id="authLogin" class="adm-auth-form" novalidate>
-        <label>אימייל<input id="alEmail" type="email" dir="ltr" autocomplete="username" required></label>
-        <label>סיסמה<input id="alPw" type="password" dir="ltr" autocomplete="current-password" required></label>
-        <button type="submit" class="adm-new adm-wide">כניסה</button>
-      </form>
-      <form id="authReg" class="adm-auth-form" novalidate hidden>
-        <label>שם מלא<input id="arName" autocomplete="name" required></label>
-        <label>אימייל<input id="arEmail" type="email" dir="ltr" autocomplete="email" required></label>
-        <label>טלפון<input id="arPhone" type="tel" dir="ltr" autocomplete="tel"></label>
-        <label>סיסמה<input id="arPw" type="password" dir="ltr" autocomplete="new-password" minlength="6" required></label>
-        <label>אימות סיסמה<input id="arPw2" type="password" dir="ltr" autocomplete="new-password" required></label>
-        <button type="submit" class="adm-new adm-wide" id="arSubmit">שליחת בקשה לפתיחת חשבון</button>
-        <small class="adm-auth-note" id="arNote">החשבון ייפתח רק אחרי אישור מנהל.</small>
-      </form>
-      <p class="adm-auth-msg" id="authMsg" role="status" hidden></p>
-      <button type="button" class="adm-linkbtn" id="admClose2">חזרה לאתר</button>
-    </div>
-  </div>
-  <div class="adm-app" id="admApp" hidden>
-    <div class="adm-head">
-      <div class="adm-head-r">
-        <button type="button" class="adm-ham" id="admSideToggle" aria-label="הצגת או הסתרת תצוגות">≡</button>
-        <span class="adm-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 10.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM20 19v-1.4a3.4 3.4 0 0 0-2.5-3.3M15.5 4.6a3 3 0 0 1 0 5.8"/></svg></span>
-        <div><h2 id="admTitle">00. כל הלידים - מנהל</h2>
-          <div class="adm-vtabs" role="tablist" hidden><button type="button" class="adm-vtab" data-v="list">רשימה</button><button type="button" class="adm-vtab" data-v="board">לוח</button><button type="button" class="adm-vtab" data-v="cards">כרטיסיה</button></div></div>
-      </div>
-      <div class="adm-head-l">
-        <label class="adm-search"><span aria-hidden="true">⌕</span><input type="search" id="admSearch" placeholder="חיפוש"></label>
-        <button type="button" class="adm-ghost adm-danger" id="admDelSel" hidden>מחיקה</button>
-        <button type="button" class="adm-ghost" id="admCsv">ייצוא</button>
-        <button type="button" class="adm-new" id="admNew"><span aria-hidden="true">+</span> חדש</button>
-      </div>
-    </div>
-    <div class="adm-body">
-      <aside class="adm-side">
-        <label class="adm-sideq"><input type="search" id="admSideQ" placeholder="חפש תצוגות"><span aria-hidden="true">⌕</span></label>
-        <nav id="admSide"></nav>
-      </aside>
-      <main class="adm-main"><div class="adm-kpis" id="admKpi"></div><div class="adm-view" id="admView"></div></main>
-    </div>
-  </div>
-  <div class="adm-newbox" id="admNewBox" hidden>
-    <form class="adm-newform" id="admNewForm">
-      <h3>ליד חדש</h3>
-      <label>שם<input id="nlName" autocomplete="off"></label>
-      <label>טלפון<input id="nlPhone" type="tel" dir="ltr" autocomplete="off"></label>
-      <label>עיר<input id="nlCity" autocomplete="off"></label>
-      <label>רכב<input id="nlCar" autocomplete="off"></label>
-      <label>הערה<textarea id="nlNote" rows="2"></textarea></label>
-      <div class="adm-newacts"><button type="submit" class="adm-new">שמירה</button><button type="button" class="adm-ghost" id="nlCancel">ביטול</button></div>
-    </form>
-  </div>
-  <div class="adm-newbox" id="admConfirm" hidden>
-    <div class="adm-newform adm-confirm" role="alertdialog" aria-modal="true" aria-labelledby="cfT">
-      <h3 id="cfT">מחיקת לידים</h3>
-      <p id="cfP" class="adm-muted"></p>
-      <div class="adm-newacts"><button type="button" class="adm-new adm-delbtn" id="cfYes">מחיקה</button><button type="button" class="adm-ghost" id="cfNo">ביטול</button></div>
-    </div>
-  </div>
-  <div class="adm-dr" id="admDr" hidden>
-    <div class="adm-dr-bg" data-dr-close></div>
-    <main class="adm-dr-panel" aria-labelledby="drName">
-      <div class="adm-dr-head"><span class="adm-dr-t">פרטי לקוח</span><button type="button" class="adm-dr-back" data-dr-close>→ חזרה לכל הלידים</button></div>
-      <div class="adm-dr-body" id="drBody"></div>
-    </main>
-  </div>
-  <p class="adm-toast" id="admToast" hidden role="status"></p>
-</div>
 
-<script src="fb.js"></script>
-<script src="terms.js"></script>
+<script>if (/^#admin/.test(location.hash)) location.replace("admin/" + location.hash.replace(/^#admin\/?/, "#"));</script>
 <script src="assets/app.js"></script>
-<script src="assets/admin.js"></script>
 </body>
 </html>
