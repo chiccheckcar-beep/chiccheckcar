@@ -463,3 +463,5 @@ html{scroll-padding-top:calc(var(--hdr) + 16px)}
 .legal-body h2{font-size:22px;letter-spacing:-.01em;margin:40px 0 10px}
 .legal-body p,.legal-body li{color:var(--ink2)}
 .legal-body ul{padding-inline-start:22px}
+iframe.screen{display:block;width:100%;border:0;background:#fff}
+.demo-page .info-g{row-gap:20px}

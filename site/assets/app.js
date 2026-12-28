@@ -102,3 +102,10 @@
     }
   });
 })();
+
+/* demo frame: desktop / mobile switch */
+document.querySelectorAll('[data-dev]').forEach(b => b.addEventListener('click', () => {
+  const box = b.closest('[data-demo-wrap]') || document;
+  box.querySelectorAll('[data-dev]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const d = box.querySelector('.device'); if (d) d.classList.toggle('mobile', b.dataset.dev === 'mobile');
+}));

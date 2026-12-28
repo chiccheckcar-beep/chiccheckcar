@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /demo/site/
 
 Sitemap: https://www.chiccheckcar.co.il/sitemap.xml

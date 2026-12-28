@@ -30,11 +30,11 @@ NAV = [  # (key, label, route)
 PAGES = [
     ('index.html', 'home', 'home', f'{BRAND} | אתרים ומערכות דיגיטליות לסוכנויות רכב',
      'CCC בונה לסוכנויות רכב ולעסקים בעולם הרכב אתרים חכמים: קטלוג רכבים, עמודי רכב, ניהול מלאי וקבלת פניות, עם תחזוקה ושירות שוטף.',
-     {'hero': True, 'demo': True, 'admin': True, 'fb': True}),
+     {'hero': True, 'admin': True, 'fb': True}),
     ('services/index.html', 'services', 'services', f'השירותים שלנו | {BRAND}',
      'אתרים לסוכנויות רכב, מגרשי מכוניות וטרייד-אין, מוסכים, דיטיילינג, אביזרי רכב, ליסינג והשכרה, ופתרונות דיגיטליים נוספים לעולם הרכב.', {}),
     ('demo/index.html', 'demo', 'demo', f'הדגמה: אתר לסוכנות רכב | {BRAND}',
-     'הדגמה אינטראקטיבית של אתר לסוכנות רכב: קטלוג, סינון, עמוד רכב עם גלריה, מחיר ונתונים, וכפתורי יצירת קשר ו-WhatsApp.', {'demo': True}),
+     'הדגמה חיה של אתר סוכנות רכב מלא: קטלוג, חיפוש וסינון, עמוד לכל דגם, מחשבון מימון, אזור אישי ופניות ב-WhatsApp.', {}),
     ('process/index.html', 'process', 'process', f'תהליך העבודה | {BRAND}',
      'שישה שלבים מהשיחה הראשונה ועד אתר באוויר: היכרות, אפיון, עיצוב, פיתוח, בדיקות והשקה, ותחזוקה שוטפת.', {}),
     ('pricing/index.html', 'pricing', 'pricing', f'חבילות ומחירים | {BRAND}',
@@ -83,8 +83,6 @@ def layout(out, key, body, title, desc, x):
     if x.get('admin'):
         scripts += f'<script src="{A}terms.js"></script>\n'
     scripts += f'<script src="{A}assets/app.js"></script>\n'
-    if x.get('demo'):
-        scripts += f'<script src="{A}assets/demo.js"></script>\n'
     if x.get('admin'):
         scripts += f'<script src="{A}assets/admin.js"></script>\n'
     admin_html = open(os.path.join(SRC, 'partials', 'admin.html'), encoding='utf-8').read() if x.get('admin') else ''
