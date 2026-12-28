@@ -31,24 +31,24 @@ PAGES = [
     ('index.html', 'home', 'home', 'CCC | בניית אתרים ופתרונות דיגיטליים לעולם הרכב',
      'CCC בונה לסוכנויות רכב ולעסקים בעולם הרכב אתרים חכמים: קטלוג רכבים, עמודי רכב, ניהול מלאי וקבלת פניות, עם תחזוקה ושירות שוטף.',
      {'hero': True}),
-    ('services/index.html', 'services', 'services', f'השירותים שלנו | {BRAND}',
+    ('services/index.html', 'services', 'services', f'השירותים שלנו | CCC',
      'אתרים לסוכנויות רכב, מגרשי מכוניות וטרייד-אין, מוסכים, דיטיילינג, אביזרי רכב, ליסינג והשכרה, ופתרונות דיגיטליים נוספים לעולם הרכב.', {}),
-    ('demo/index.html', 'demo', 'demo', f'הדגמה: אתר לסוכנות רכב | {BRAND}',
+    ('demo/index.html', 'demo', 'demo', f'הדגמה: אתר לסוכנות רכב | CCC',
      'הדגמה חיה של אתר סוכנות רכב מלא: קטלוג, חיפוש וסינון, עמוד לכל דגם, מחשבון מימון, אזור אישי ופניות ב-WhatsApp.', {}),
-    ('process/index.html', 'process', 'process', f'תהליך העבודה | {BRAND}',
+    ('process/index.html', 'process', 'process', f'תהליך העבודה | CCC',
      'שישה שלבים מהשיחה הראשונה ועד אתר באוויר: היכרות, אפיון, עיצוב, פיתוח, בדיקות והשקה, ותחזוקה שוטפת.', {}),
-    ('pricing/index.html', 'pricing', 'pricing', f'חבילות ומחירים | {BRAND}',
+    ('pricing/index.html', 'pricing', 'pricing', f'חבילות ומחירים | CCC',
      'חבילות CCC STARTER, PROFESSIONAL ו-PREMIUM: מחירי הקמה ומנוי חודשי, טבלת השוואה, מה כלול ומה עשוי לעלות בנוסף.', {}),
-    ('about/index.html', 'about', 'about', f'אודות | {BRAND}',
+    ('about/index.html', 'about', 'about', f'אודות | CCC',
      'CCC מחברת בין עולם הרכב לעולם הדיגיטלי: אתרים ומערכות לעסקים בתחום הרכב, עם עיצוב מקצועי ושירות אישי.', {}),
-    ('faq/index.html', 'faq', 'faq', f'שאלות ותשובות | {BRAND}',
+    ('faq/index.html', 'faq', 'faq', f'שאלות ותשובות | CCC',
      'תשובות לשאלות נפוצות על בניית אתר לסוכנות רכב: זמני הקמה, התאמה לנייד, ניהול רכבים, דומיין, מנוי חודשי ושדרוגים.', {}),
-    ('contact/index.html', 'contact', 'contact', f'יצירת קשר | {BRAND}',
+    ('contact/index.html', 'contact', 'contact', f'יצירת קשר | CCC',
      'השאירו פרטים ונחזור אליכם לשיחת היכרות על אתר לסוכנות או לעסק שלכם בעולם הרכב.', {'fb': True}),
-    ('privacy.html', None, 'privacy', f'מדיניות פרטיות | {BRAND}', 'מדיניות הפרטיות של CCC: איזה מידע נאסף בטופס יצירת הקשר ולמה.', {}),
-    ('terms.html', None, 'terms', f'תנאי שימוש | {BRAND}', 'תנאי השימוש באתר CCC – Chick Chack Car.', {}),
-    ('accessibility.html', None, 'accessibility', f'הצהרת נגישות | {BRAND}', 'הצהרת הנגישות של אתר CCC – Chick Chack Car.', {}),
-    ('404.html', None, '404', f'העמוד לא נמצא | {BRAND}', 'העמוד שחיפשתם לא נמצא.', {'abs': True, 'noindex': True}),
+    ('privacy.html', None, 'privacy', f'מדיניות פרטיות | CCC', 'מדיניות הפרטיות של CCC: איזה מידע נאסף בטופס יצירת הקשר ולמה.', {}),
+    ('terms.html', None, 'terms', f'תנאי שימוש | CCC', 'תנאי השימוש באתר CCC – Chick Chack Car.', {}),
+    ('accessibility.html', None, 'accessibility', f'הצהרת נגישות | CCC', 'הצהרת הנגישות של אתר CCC – Chick Chack Car.', {}),
+    ('404.html', None, '404', f'העמוד לא נמצא | CCC', 'העמוד שחיפשתם לא נמצא.', {'abs': True, 'noindex': True}),
 ]
 
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>'
@@ -129,7 +129,7 @@ def layout(out, key, body, title, desc, x):
 <link rel="icon" type="image/png" sizes="32x32" href="{A}favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="{A}favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="{A}icon-192.png"><link rel="apple-touch-icon" href="{A}apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<meta property="og:site_name" content="{BRAND}">
+<meta property="og:site_name" content="CCC">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{DOMAIN}media/bg.jpg">
