@@ -90,11 +90,11 @@ window.CCCLeads = (function(){
       history: [{ts: new Date().toISOString(), by: 'אתר', action: 'הפנייה התקבלה מ' + (SOURCES[a.source] || a.source) + ' (' + a.page + ')'}]};
     if (a.extra && (a.extra.stock || a.extra.hasSite)) lead.extra = {stock: a.extra.stock || '', hasSite: a.extra.hasSite || ''};
     if (a.test) lead.test = true;
-    let num = 0;
+    let num = 0, again = false;
     try {
       const sidRef = db.collection('ccc_sids').doc(a.sid), ctr = db.collection('ccc_meta').doc('counter');
       num = await db.runTransaction(async tx => {
-        const s = await tx.get(sidRef); if (s.exists) return s.data().num;          // already saved: never twice
+        const s = await tx.get(sidRef); if (s.exists){ again = true; return s.data().num; }   // already saved: never twice
         const c = await tx.get(ctr); const n = (c.exists ? c.data().n : 0) + 1;
         tx.set(ctr, {n}); tx.set(db.collection('ccc_leads').doc(String(n)), Object.assign({num: n}, lead)); tx.set(sidRef, {num: n});
         return n;
@@ -103,8 +103,7 @@ window.CCCLeads = (function(){
       if (!e || e.code !== 'permission-denied') throw e;
       await saveLegacy(db, uid, a);                                                   // new rules not published yet
     }
-    const st = await settings(db);
-    if (st.emailNotify !== false) notify(a, num);
+    if (!again){ const st = await settings(db); if (st.emailNotify !== false) notify(a, num); }   // one e-mail per lead
     return num;
   }
 

@@ -90,8 +90,8 @@ Data (Firestore, real-time):
   click or a resend can't create two leads. ccc_meta/settings {emailNotify} (owner switch in "הגדרות").
 - firestore.rules validate every field on the server (types, lengths, phone ^0\d{8,9}$, enums, status 'new' on create,
   server timestamp, exact counter). Only team reads; only the OWNER changes a status or deletes; staff edit details/notes.
-- THE OWNER MUST PUBLISH firestore.rules (Firebase console -> Firestore -> Rules -> Publish). Until then (checked 2026-12-28:
-  not published) window.CCCLeads.submit falls back to the old leads/<uid> collection (reqs[] item, src 'agency') so nothing is
+- firestore.rules: published by the owner 2026-12-28 and verified live (lead #1 = a test lead flagged test:true). After any
+  change to firestore.rules the owner must publish it again (console -> Firestore -> Rules). If rules ever deny, window.CCCLeads.submit falls back to the old leads/<uid> collection (reqs[] item, src 'agency') so nothing is
   lost; the lead center shows those in "ארכיון".
 Forms: every <form data-lead-form data-source=...> (contact page full form; quick form {{LEADFORM:x}} on services, demo, process,
 about) goes through window.CCCLeads (assets/app.js). Success shows the lead number only after a real save; on failure a prefilled
