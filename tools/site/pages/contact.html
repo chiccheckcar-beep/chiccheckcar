@@ -1,0 +1,32 @@
+<section class="sec gray" style="padding-top:calc(var(--hdr) + clamp(64px,10vw,128px))" aria-labelledby="contactT">
+  <div class="wrap contact">
+    <div class="contact-side rv">
+      <p class="eyebrow">יצירת קשר</p>
+      <h1 class="h2" id="contactT">בואו נבנה <span class="dim">את האתר של העסק שלכם.</span></h1>
+      <p>השאירו פרטים ונחזור אליכם לשיחת היכרות.</p>
+      <div class="contact-ways">
+        <a href="https://wa.me/972545762802" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp <span class="ltr">054-576-2802</span></a>
+        <a href="tel:+972545762802"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span class="ltr">054-576-2802</span></a>
+        <a href="mailto:chiccheckcar@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="ltr">chiccheckcar@gmail.com</span></a>
+      </div>
+    </div>
+    <form class="form rv d1" id="leadForm" novalidate aria-describedby="formMsg">
+      <div class="f"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name" required maxlength="60"><p class="err" data-e="name"></p></div>
+      <div class="f"><label for="fAgency">שם הסוכנות</label><input id="fAgency" name="agency" autocomplete="organization" required maxlength="80"><p class="err" data-e="agency"></p></div>
+      <div class="f"><label for="fPhone">מספר טלפון</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="15" placeholder="050-0000000"><p class="err" data-e="phone"></p></div>
+      <div class="f"><label for="fStock">כמות רכבים במלאי</label>
+        <select id="fStock" name="stock" required><option value="">בחרו</option><option>עד 20 רכבים</option><option>21–50 רכבים</option><option>51–100 רכבים</option><option>מעל 100 רכבים</option></select><p class="err" data-e="stock"></p></div>
+      <div class="f full"><span class="lbl" id="siteL">האם יש לסוכנות אתר קיים?</span>
+        <div class="seg" role="radiogroup" aria-labelledby="siteL"><label><input type="radio" name="hasSite" value="כן"><span>כן</span></label><label><input type="radio" name="hasSite" value="לא"><span>לא</span></label></div><p class="err" data-e="hasSite"></p></div>
+      <div class="f full"><label for="fService">איזה שירות מעניין אתכם?</label>
+        <select id="fService" name="service" required><option value="">בחרו</option>
+          <optgroup label="חבילות"><option>CCC STARTER</option><option>CCC PROFESSIONAL</option><option>CCC PREMIUM</option></optgroup>
+          <optgroup label="שירותים"><option>אתר לסוכנות רכב</option><option>אתר למגרש מכוניות וטרייד-אין</option><option>אתר למוסך או למרכז שירות</option><option>אתר לדיטיילינג ושטיפת רכבים</option><option>אתר לאביזרי רכב ושדרוגים</option><option>אתר לחברת ליסינג או השכרה</option><option>מערכת ניהול מלאי</option><option>מערכת קבלת לידים</option><option>תחזוקה ושירות חודשי</option><option>פתרון דיגיטלי אחר</option></optgroup>
+          <option>עוד לא בטוחים, נשמח לייעוץ</option></select><p class="err" data-e="service"></p></div>
+      <div class="f full"><label for="fMsg">הודעה <span class="opt">(לא חובה)</span></label><textarea id="fMsg" name="msg" maxlength="1000"></textarea></div>
+      <div class="f full"><label class="ck"><input type="checkbox" id="fOk" name="ok"><span>קראתי ואני מסכים/ה ל<a href="{{R}}privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. הפרטים ישמשו רק כדי לחזור אליי בנוגע לפנייה.</span></label><p class="err" data-e="ok"></p></div>
+      <button class="btn btn-k" type="submit" id="fSend">אני רוצה אתר לסוכנות שלי</button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

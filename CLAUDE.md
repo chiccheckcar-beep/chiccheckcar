@@ -8,25 +8,38 @@ The previous site (the owner's own car dealership: catalog of 113 models, car pa
 system audit) is kept whole in the branch `backup/dealer-site` (commit 98fafe5), including its CLAUDE.md with all of its rules.
 Nothing of it is on the live site any more; restore files from that branch if the owner asks.
 
-## Structure
+## Structure (multi-page, owner 2026-12-28: every nav item is its own page, no one-page site)
 
 ```
+tools/site/build.py   python3 tools/site/build.py  -> builds every page below from ONE layout (head, nav, footer).
+tools/site/pages/     The content of each page (home, services, demo, process, pricing, about, faq, contact, privacy, terms,
+                      accessibility, 404). {{R}} = relative path to the site root. Edit these, then run build.py.
+tools/site/partials/admin.html   Markup of the leads center, injected into the home page only.
 site/
-  index.html     The whole public site, one page: hero (video), services (4), live demo, process (5 steps), packages (3),
-                 about, contact form, FAQ, final CTA, footer. It also holds the LEADS CENTER (index.html#admin, team only),
-                 copied unchanged from the dealer site (CSS block, #adm markup, admin script at the end of the page).
-  app.js         Page behaviour: header, mobile menu, hero video, reveal animations, the live demo, the contact form.
-  fb.js          Firebase connection (see Data layer). terms.js: CCC_STAGES / CCC_STAGE_LABEL used by the leads center drawer
-                 (its finance numbers belong to the old dealer site and are not shown anywhere now).
-  privacy.html, terms.html, accessibility.html   Legal pages (standalone HTML, edit directly). Drafts written 2026-12-28 for
-                 the new business; the owner must approve them.
-  media/         hero.mp4 / hero-portrait.mp4 (+ posters): black & white cut of the owner's Land Cruiser footage, plays once and
-                 stops on the car. about.jpg (frame from the same footage). mark.png (rings mark). demo/ (8 white car photos).
-  logo.png, logo-wide.png, favicons, apple-touch-icon, icon-192: brand files (unchanged).
-  robots.txt, sitemap.xml
-tools/, docs/    Generators and price reports of the old dealer site. Not used by the current site; do not run gen_*.py
-                 (they would recreate dealer pages).
+  index.html          /            home + the LEADS CENTER (index.html#admin, team only)   GENERATED
+  services/index.html /services    7 services, each with a mockup, what's included, benefits, quote button   GENERATED
+  demo/index.html     /demo        full interactive demo dealership                         GENERATED
+  process/index.html  /process     6 steps                                                  GENERATED
+  pricing/index.html  /pricing     3 packages, comparison table, not included, extra costs  GENERATED
+  about/index.html    /about                                                                GENERATED
+  faq/index.html      /faq         10 questions, accordion (one open; /faq/#<id> opens one) GENERATED
+  contact/index.html  /contact     the real contact form ("בואו נדבר" button); ?service=<option> preselects   GENERATED
+  privacy.html, terms.html, accessibility.html, 404.html, sitemap.xml                       GENERATED
+  assets/site.css     the one stylesheet for all pages
+  assets/app.js       header, mobile menu, hero video, reveal, FAQ, contact form (saves to Firestore)
+  assets/demo.js      the demo dealership (CCCDemo.mount; data-demo="full" on /demo, "short" on the home page)
+  assets/admin.css, assets/admin.js   leads center, moved unchanged from the dealer site (+ agency label / block)
+  fb.js               Firebase connection (see Data layer). terms.js: CCC_STAGES used by the leads center drawer.
+  media/              hero video + posters, about.jpg, mark.png, demo/ (8 white car photos + lc-1..4 from the owner's footage)
+  logo.png, logo-wide.png, favicons, robots.txt
+tools/specs, tools/gen_*.py, docs/   leftovers of the old dealer site; not used; do not run gen_*.py.
 ```
+
+Rules for pages: the nav (ראשי, השירותים שלנו, הדגמה, תהליך העבודה, חבילות, אודות, שאלות ותשובות + "בואו נדבר" -> /contact)
+and the footer are identical on every page and come only from build.py; the active page gets aria-current. Links are relative
+(work on the domain, locally and from files), except 404.html which uses root links. No link may be "#" (build.py asserts it).
+Every page has its own title + description + canonical. Page transitions: CSS @view-transition.
+The service quote buttons and pricing buttons pass ?service=<exact option text of #fService>; keep them in sync.
 
 Preview locally: `cd site && python3 -m http.server 8080` then open http://localhost:8080.
 
@@ -43,12 +56,14 @@ Colours: #000, #fff, ink #1d1d1f, muted #6e6e73, line #d2d2d7, soft #f5f5f7. Wha
   page says so under the demo. Never present it as a real client.
 - Packages and prices come only from the owner: STARTER 2,490 ₪ setup + 199 ₪/month; PROFESSIONAL 3,900 + 349 (recommended);
   PREMIUM 6,900 + 499. Note under them: "המחיר הסופי תלוי בהיקף הפרויקט".
-- FAQ answers (index.html, built 2026-12-28) are drafts based only on the owner's service descriptions; the owner must approve them.
+- Drafts the owner must approve (written 2026-12-28 from the owner's own service descriptions, no invented facts): FAQ answers,
+  the services page texts (what you get / benefits), process step descriptions, the pricing comparison table, 'not included'
+  and 'extra costs', the about values, and the legal pages.
 - Contact: WhatsApp / phone 054-576-2802 (972545762802), e-mail chiccheckcar@gmail.com.
 
 ## Contact form
 
-The form (#leadForm, app.js) saves for real: Firestore leads/<visitor uid> (anonymous Firebase sign-in), one request in reqs[] per
+The form (#leadForm on /contact, assets/app.js) saves for real: Firestore leads/<visitor uid> (anonymous Firebase sign-in), one request in reqs[] per
 submit with src 'agency' and an `agency` object {name, agency, phone, stock, hasSite, service, msg}; detail = one-line summary.
 Success is shown only after the transaction succeeded; on failure the visitor gets a prefilled WhatsApp link instead.
 After saving, an EmailJS notification goes to the owner (cccFb.NOTIFY in fb.js). The leads center shows these requests with the
